@@ -316,22 +316,19 @@ else
 
 <script>
     $(document)
-        .off(
-            'click.tabDetenidosMunicipio',
-            '.sic-detenidos-municipio-next, .sic-detenidos-municipio-prev'
-        )
-        .on(
-            'click.tabDetenidosMunicipio',
-            '.sic-detenidos-municipio-next, .sic-detenidos-municipio-prev',
-            function (e) {
-                e.preventDefault();
+        .off('click.tabDetenidosMunicipio', '.sic-detenidos-municipio-next, .sic-detenidos-municipio-prev')
+        .on('click.tabDetenidosMunicipio', '.sic-detenidos-municipio-next, .sic-detenidos-municipio-prev', function (e) {
 
-                moverCarruselSic(
-                    $(this),
-                    '.sic-detenidos-municipio-slide',
-                    '.sic-detenidos-municipio-current',
-                    $(this).hasClass('sic-detenidos-municipio-next') ? 1 : -1
-                );
-            }
-        );
+            e.preventDefault();
+            e.stopPropagation();
+
+            var boton = $(this);
+
+            moverCarruselSic(
+                boton,
+                '.sic-detenidos-municipio-slide',
+                '.sic-detenidos-municipio-current',
+                boton.hasClass('sic-detenidos-municipio-next') ? 1 : -1
+            );
+        });
 </script>

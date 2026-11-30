@@ -109,7 +109,11 @@
     //string claseDetenidosMunicipios = ObtenerClaseTab(new int[] { 1 }, totalDetenidosMunicipios);
 
     bool abrirModalDetenidosMunicipios =
-    totalDetenidosMunicipios > 0;
+    totalDetenidosMunicipios > 0 &&
+    alertasTipo.Any(x =>
+        x.Item2 == 1 &&
+        x.Item3 == 1
+    );
 
 }
 @{
@@ -1308,6 +1312,41 @@ $(document).ready(function () {
     }
 
     registrarEventosDetalleSic();
+
+    // SELECCIONAR AUTOMÁTICAMENTE EL PRIMER TAB CON REGISTROS
+var tabsDisponibles = [
+    { id: 'tab-capea', total: @capeas.Count },
+    { id: 'tab-persona-interes', total: @totalPersonasInteres },
+    { id: 'tab-mandamientos', total: @mandamientos.Rows.Count },
+    { id: 'tab-objetivos', total: @objetivosPrioritarios.Rows.Count },
+    { id: 'tab-fgea-detenidos', total: @detenidos.Rows.Count }
+];
+
+var tabInicial = null;
+
+for (var i = 0; i < tabsDisponibles.length; i++) {
+    if (tabsDisponibles[i].total > 0) {
+        tabInicial = tabsDisponibles[i].id;
+        break;
+    }
+}
+
+if (tabInicial !== null) {
+
+    // Desactivar únicamente las pestañas principales
+    $('.sic-source-tabs-compact .sic-source-tab')
+        .removeClass('active');
+
+    // Desactivar sus contenidos
+    $('#tab-capea, #tab-persona-interes, #tab-mandamientos, #tab-objetivos, #tab-fgea-detenidos')
+        .removeClass('active');
+
+    // Activar la primera pestaña con registros
+    $('.sic-source-tabs-compact .sic-source-tab[data-tab="' + tabInicial + '"]')
+        .addClass('active');
+
+    $('#' + tabInicial).addClass('active');
+}
 
     if (sicAbrirModalDetenidosMunicipios === true) {
 

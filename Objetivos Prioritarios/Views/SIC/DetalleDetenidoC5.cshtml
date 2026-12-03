@@ -125,6 +125,29 @@
       rel="stylesheet"
       type="text/css" />
 
+<script>
+    window.mostrarFotoNoExiste = function (img) {
+
+        if (!img) {
+            return;
+        }
+
+        img.onerror = null;
+
+        var contenedor = img.parentElement;
+
+        if (!contenedor) {
+            return;
+        }
+
+        contenedor.innerHTML = ''
+            + '<div class="sic-photo-no-existe">'
+            + '    <i class="fa fa-user"></i>'
+            + '    <span>NO EXISTE FOTO EN ARCHIVO</span>'
+            + '</div>';
+    };
+</script>
+
 <div class="sic-ficha-page">
 
     <div class="sic-hero">
@@ -1344,6 +1367,11 @@ if (tabInicial !== null) {
     // Activar la primera pestaña con registros
     $('.sic-source-tabs-compact .sic-source-tab[data-tab="' + tabInicial + '"]')
         .addClass('active');
+
+    $('#sicDetenidosTopControls').toggleClass(
+        'visible',
+        tabInicial === 'tab-fgea-detenidos'
+    );
 
     $('#' + tabInicial).addClass('active');
 }

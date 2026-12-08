@@ -1520,7 +1520,8 @@ async function cambiarResguardoFGEA(boton, activar) {
 
     var continuar = await confirmarAccionSIC(
         activar
-            ? 'Confirmar Resguardo FGEA'
+    /*? 'Confirmar Resguardo FGEA'*/
+            ? 'Resguardo Coordinado'
             : 'Cancelar Resguardo FGEA',
         activar
             ? '¿Confirmas que el detenido ya se encuentra físicamente en resguardo de FGEA?'
@@ -1645,7 +1646,8 @@ function restaurarBotonResguardo(
     if (activar) {
 
         boton.html(
-            '<i class="fa fa-shield"></i> Confirmar Resguardo FGEA'
+            /*'<i class="fa fa-shield"></i> Confirmar Resguardo FGEA'*/
+            '<i class="fa fa-shield"></i> Resguardo Coordinado'
         );
 
     }
@@ -1748,7 +1750,8 @@ window.mostrarFotoNoExiste = function (img) {
                 + ' data-id-origen="' + idOrigen + '"'
                 + ' data-id-fuente="' + idFuente + '"'
                 + ' data-id-tipo-alerta="' + idTipoAlerta + '">'
-                + '<i class="fa fa-shield"></i> Confirmar Resguardo FGEA'
+            /*+ '<i class="fa fa-shield"></i> Confirmar Resguardo FGEA'*/
+                + '<i class="fa fa-shield"></i> Resguardo Coordinado'
                 + '</button>'
 
                 + '<button type="button"'
@@ -1785,7 +1788,8 @@ window.mostrarFotoNoExiste = function (img) {
             + '<button type="button"'
             + ' class="sic-btn-resguardo-confirmado"'
             + ' disabled>'
-            + '<i class="fa fa-university"></i> DETENIDO EN RESGUARDO FGEA'
+           /* + '<i class="fa fa-university"></i> DETENIDO EN RESGUARDO FGEA'*/
+            + '<i class="fa fa-university"></i> SE COORDINO RESGUARDO'
             + '</button>'
 
             + '<button type="button"'

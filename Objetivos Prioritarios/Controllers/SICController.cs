@@ -36,25 +36,26 @@ namespace Objetivos_Prioritarios.Controllers
 
         #region Pantalla principal y listado SIC
 
-        public ActionResult Index()
-        {
-            ViewBag.Title = "SIC";
-            ViewBag.ContactosMunicipios = _filiacionService.GetContactosMunicipios();
-            return View();
-
-
-        }
         //public ActionResult Index()
         //{
-        //    tb_Usuarios usuario = Session["User"] as tb_Usuarios;
-
-        //    if (usuario != null && string.Equals(usuario.nvarchar_no_interno, "ESALAS", StringComparison.OrdinalIgnoreCase))
-        //        return Redirect("https://tenor.com/es/view/mono-que-saca-el-dedo-gif-135373404158097339");
-
         //    ViewBag.Title = "SIC";
         //    ViewBag.ContactosMunicipios = _filiacionService.GetContactosMunicipios();
         //    return View();
+
+
         //}
+        public ActionResult Index()
+        {
+            tb_Usuarios usuario = Session["User"] as tb_Usuarios;
+
+            //if (usuario != null && string.Equals(usuario.nvarchar_no_interno, "ESALAS", StringComparison.OrdinalIgnoreCase))
+            //    return Redirect("https://tenor.com/es/view/mono-que-saca-el-dedo-gif-135373404158097339");
+            //if (usuario != null && string.Equals(usuario.nvarchar_no_interno, "APADILLAA", StringComparison.OrdinalIgnoreCase))
+            //    return Redirect("https://tenor.com/es/view/mono-que-saca-el-dedo-gif-135373404158097339");
+            ViewBag.Title = "SIC";
+            ViewBag.ContactosMunicipios = _filiacionService.GetContactosMunicipios();
+            return View();
+        }
 
         [HttpGet]
         public JsonResult ObtenerSIC(bool mostrarTodos = false)
@@ -202,7 +203,8 @@ namespace Objetivos_Prioritarios.Controllers
 
             //if (usuario != null && string.Equals(usuario.nvarchar_no_interno, "ESALAS", StringComparison.OrdinalIgnoreCase))
             //    return Redirect("https://tenor.com/es/view/mono-que-saca-el-dedo-gif-135373404158097339");
-
+            //if (usuario != null && string.Equals(usuario.nvarchar_no_interno, "APADILLAA", StringComparison.OrdinalIgnoreCase))
+            //    return Redirect("https://tenor.com/es/view/mono-que-saca-el-dedo-gif-135373404158097339");
             var detenido = _filiacionService.GetInfoDetenido(idDetenido);
             var detenidoraiz = detenido.IDDETENIDO;
 

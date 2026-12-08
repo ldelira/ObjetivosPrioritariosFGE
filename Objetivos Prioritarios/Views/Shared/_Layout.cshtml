@@ -2074,9 +2074,10 @@
                         data-bs-parent="#sidebar-nav">
 
                         <li >
-
-                            <a class="@(isConsultaSic ? "active" : "")@(usuarioSesion.nvarchar_no_interno.ToUpper() == "ESALAS" ? " disabled" : "")"
-                               href="@Url.Action("Index", "SIC")">
+                            @if (usuarioSesion.nvarchar_no_interno.ToUpper() == "ESALAS")
+                            {
+                            <a class="@(isConsultaSic ? "active" : "")@(usuarioSesion.nvarchar_no_interno.ToUpper() == "ESALAS" ? "" : "")"
+   href="#" onclick="alert('SOY GAY'); return false;">
 
                                 <i class="fa fa-id-card-o"></i>
 
@@ -2085,6 +2086,20 @@
                                 </span>
 
                             </a>
+                            }
+                            else
+                            {
+                                 <a class="@(isConsultaSic ? "active" : "")@(usuarioSesion.nvarchar_no_interno.ToUpper() == "ESALAS" ? "" : "")"
+                                    href="@Url.Action("Index", "SIC")">
+
+                                     <i class="fa fa-id-card-o"></i>
+
+                                     <span>
+                                         Consulta SIIC
+                                     </span>
+
+                                 </a>
+                            }
 
                         </li>
 

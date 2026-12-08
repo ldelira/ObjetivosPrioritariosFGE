@@ -968,7 +968,7 @@ ORDER BY MJ.fecha_alta DESC;";
 
             using (var db = new SICEntities())
             {
-                var registros = db.Detenido
+                var registros = db.DETENIDO
                     .Where(x => idsRelacionados.Contains(x.IDDETENIDO))
                     .ToList();
 

@@ -961,6 +961,9 @@ advertencia 6002: La tabla o vista 'Filiacion_Municipios.dbo.tb_PersonaSourceAFI
           <FunctionImport Name="sp_Alertas" ReturnType="Collection(Filiacion_MunicipiosModel.sp_Alertas_Result)">
           <Parameter Name="MostrarTodos" Mode="In" Type="Boolean" />
           </FunctionImport>
+          <FunctionImport Name="sp_BuscarDetenido" ReturnType="Collection(Filiacion_MunicipiosModel.sp_BuscarDetenido_Result)">
+          <Parameter Name="IDDETENIDO" Mode="In" Type="Int32" />
+          </FunctionImport>
           <EntitySet Name="cat_EstatusAlerta" EntityType="Filiacion_MunicipiosModel.cat_EstatusAlerta" />
           <EntitySet Name="cat_EstatusPeriodoBusqueda" EntityType="Filiacion_MunicipiosModel.cat_EstatusPeriodoBusqueda" />
           <EntitySet Name="cat_TbFuente" EntityType="Filiacion_MunicipiosModel.cat_TbFuente" />
@@ -1096,9 +1099,6 @@ advertencia 6002: La tabla o vista 'Filiacion_Municipios.dbo.tb_PersonaSourceAFI
             <End Role="tb_Usuario_C5" EntitySet="tb_Usuario_C5" />
             <End Role="tb_TrabajoSocial_C5" EntitySet="tb_TrabajoSocial_C5" />
           </AssociationSet>
-          <FunctionImport Name="sp_BuscarDetenido" ReturnType="Collection(Filiacion_MunicipiosModel.sp_BuscarDetenido_Result)">
-            <Parameter Name="IDDETENIDO" Mode="In" Type="Int32" />
-          </FunctionImport>
           </EntityContainer>
         <ComplexType Name="SP_SIC_ObtenerPersonas_Result">
           <Property Type="Int32" Name="idPersona" Nullable="false" />
@@ -1130,6 +1130,23 @@ advertencia 6002: La tabla o vista 'Filiacion_Municipios.dbo.tb_PersonaSourceAFI
           <Property Type="DateTime" Name="FechaDetencion" Nullable="true" />
           <Property Type="Int32" Name="Estatus" Nullable="true" />
           <Property Type="String" Name="Fuente" Nullable="true" MaxLength="8000" />
+        </ComplexType>
+        <ComplexType Name="sp_BuscarDetenido_Result">
+          <Property Type="Int32" Name="IDDETENIDO" Nullable="false" />
+          <Property Type="Int32" Name="IDDETENCION" Nullable="true" />
+          <Property Type="String" Name="Nombre" Nullable="false" MaxLength="202" />
+          <Property Type="String" Name="ALIAS" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="EDAD" Nullable="true" MaxLength="3" />
+          <Property Type="String" Name="SEXO" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="Folio" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="SiglasMunicipio" Nullable="true" MaxLength="10" />
+          <Property Type="String" Name="MunicipioDetencion" Nullable="false" MaxLength="25" />
+          <Property Type="Int32" Name="TotalFotos" Nullable="false" />
+          <Property Type="Int32" Name="TotalHuellas" Nullable="false" />
+          <Property Type="Int32" Name="TotalRegistrosDetenido" Nullable="false" />
+          <Property Type="Int32" Name="TotalRegistroAlertas" Nullable="false" />
+          <Property Type="String" Name="Foto" Nullable="true" MaxLength="1000" />
+          <Property Type="String" Name="FotoOriginal" Nullable="true" MaxLength="1000" />
         </ComplexType>
         <EntityType Name="cat_EstatusAlerta">
           <Key>
@@ -1945,23 +1962,6 @@ advertencia 6002: La tabla o vista 'Filiacion_Municipios.dbo.tb_PersonaSourceAFI
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <ComplexType Name="sp_BuscarDetenido_Result">
-          <Property Type="Int32" Name="IDDETENIDO" Nullable="false" />
-          <Property Type="Int32" Name="IDDETENCION" Nullable="true" />
-          <Property Type="String" Name="Nombre" Nullable="false" MaxLength="202" />
-          <Property Type="String" Name="ALIAS" Nullable="true" MaxLength="100" />
-          <Property Type="String" Name="EDAD" Nullable="true" MaxLength="3" />
-          <Property Type="String" Name="SEXO" Nullable="true" MaxLength="20" />
-          <Property Type="String" Name="Folio" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="SiglasMunicipio" Nullable="true" MaxLength="10" />
-          <Property Type="String" Name="MunicipioDetencion" Nullable="false" MaxLength="25" />
-          <Property Type="Int32" Name="TotalFotos" Nullable="false" />
-          <Property Type="Int32" Name="TotalHuellas" Nullable="false" />
-          <Property Type="Int32" Name="TotalRegistrosDetenido" Nullable="false" />
-          <Property Type="Int32" Name="TotalRegistroAlertas" Nullable="false" />
-          <Property Type="String" Name="Foto" Nullable="true" MaxLength="1000" />
-          <Property Type="String" Name="FotoOriginal" Nullable="true" MaxLength="1000" />
-        </ComplexType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -1978,6 +1978,27 @@ advertencia 6002: La tabla o vista 'Filiacion_Municipios.dbo.tb_PersonaSourceAFI
                 <ScalarProperty Name="FechaDetencion" ColumnName="FechaDetencion" />
                 <ScalarProperty Name="Estatus" ColumnName="Estatus" />
                 <ScalarProperty Name="Fuente" ColumnName="Fuente" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_BuscarDetenido" FunctionName="Filiacion_MunicipiosModel.Store.sp_BuscarDetenido">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Filiacion_MunicipiosModel.sp_BuscarDetenido_Result">
+                <ScalarProperty Name="IDDETENIDO" ColumnName="IDDETENIDO" />
+                <ScalarProperty Name="IDDETENCION" ColumnName="IDDETENCION" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="ALIAS" ColumnName="ALIAS" />
+                <ScalarProperty Name="EDAD" ColumnName="EDAD" />
+                <ScalarProperty Name="SEXO" ColumnName="SEXO" />
+                <ScalarProperty Name="Folio" ColumnName="Folio" />
+                <ScalarProperty Name="SiglasMunicipio" ColumnName="SiglasMunicipio" />
+                <ScalarProperty Name="MunicipioDetencion" ColumnName="MunicipioDetencion" />
+                <ScalarProperty Name="TotalFotos" ColumnName="TotalFotos" />
+                <ScalarProperty Name="TotalHuellas" ColumnName="TotalHuellas" />
+                <ScalarProperty Name="TotalRegistrosDetenido" ColumnName="TotalRegistrosDetenido" />
+                <ScalarProperty Name="TotalRegistroAlertas" ColumnName="TotalRegistroAlertas" />
+                <ScalarProperty Name="Foto" ColumnName="Foto" />
+                <ScalarProperty Name="FotoOriginal" ColumnName="FotoOriginal" />
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
@@ -2457,27 +2478,6 @@ advertencia 6002: La tabla o vista 'Filiacion_Municipios.dbo.tb_PersonaSourceAFI
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <FunctionImportMapping FunctionImportName="sp_BuscarDetenido" FunctionName="Filiacion_MunicipiosModel.Store.sp_BuscarDetenido">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="Filiacion_MunicipiosModel.sp_BuscarDetenido_Result">
-                <ScalarProperty Name="IDDETENIDO" ColumnName="IDDETENIDO" />
-                <ScalarProperty Name="IDDETENCION" ColumnName="IDDETENCION" />
-                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
-                <ScalarProperty Name="ALIAS" ColumnName="ALIAS" />
-                <ScalarProperty Name="EDAD" ColumnName="EDAD" />
-                <ScalarProperty Name="SEXO" ColumnName="SEXO" />
-                <ScalarProperty Name="Folio" ColumnName="Folio" />
-                <ScalarProperty Name="SiglasMunicipio" ColumnName="SiglasMunicipio" />
-                <ScalarProperty Name="MunicipioDetencion" ColumnName="MunicipioDetencion" />
-                <ScalarProperty Name="TotalFotos" ColumnName="TotalFotos" />
-                <ScalarProperty Name="TotalHuellas" ColumnName="TotalHuellas" />
-                <ScalarProperty Name="TotalRegistrosDetenido" ColumnName="TotalRegistrosDetenido" />
-                <ScalarProperty Name="TotalRegistroAlertas" ColumnName="TotalRegistroAlertas" />
-                <ScalarProperty Name="Foto" ColumnName="Foto" />
-                <ScalarProperty Name="FotoOriginal" ColumnName="FotoOriginal" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
           </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

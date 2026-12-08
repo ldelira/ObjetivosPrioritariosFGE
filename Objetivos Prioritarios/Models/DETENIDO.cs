@@ -12,11 +12,20 @@ namespace Objetivos_Prioritarios.Models
     using System;
     using System.Collections.Generic;
     
-    public partial class Detenido
+    public partial class DETENIDO
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public DETENIDO()
+        {
+            this.BIEN_MOSTRENCO = new HashSet<BIEN_MOSTRENCO>();
+            this.EXPEDIENTE = new HashSet<EXPEDIENTE>();
+            this.OFICIAL_DETENIDO = new HashSet<OFICIAL_DETENIDO>();
+            this.SERVICIO_SOCIAL = new HashSet<SERVICIO_SOCIAL>();
+            this.VISITA_DETENIDO = new HashSet<VISITA_DETENIDO>();
+        }
+    
         public int IDDETENIDO { get; set; }
         public Nullable<int> IDDETENCION { get; set; }
-        public string SERIE_MUNICIPIO { get; set; }
         public string NOMBRE { get; set; }
         public string ALIAS { get; set; }
         public string EDAD { get; set; }
@@ -39,26 +48,19 @@ namespace Objetivos_Prioritarios.Models
         public string Telefono { get; set; }
         public string Estatus { get; set; }
         public Nullable<System.DateTime> FechaRegistro { get; set; }
-        public Nullable<int> idusuario { get; set; }
+        public string UsuarioRegistro { get; set; }
         public string RFC { get; set; }
         public string CURP { get; set; }
-        public string estadoOrigen { get; set; }
-        public string Nacionalidad { get; set; }
-        public string TipoDocumentoIdentificacion { get; set; }
-        public string OtroDocumentoIdentificacion { get; set; }
-        public Nullable<bool> TieneLesionesVisibles { get; set; }
-        public string CualesLesiones { get; set; }
-        public Nullable<bool> EsGrupoVulnerable { get; set; }
-        public string CualGrupoVulnerable { get; set; }
-        public Nullable<bool> EsGrupoDelictivo { get; set; }
-        public string CualGrupoDelictivo { get; set; }
-        public Nullable<bool> TienePadecimiento { get; set; }
-        public string CualPadecimiento { get; set; }
-        public string FamiliarPrimerApellido { get; set; }
-        public string FamiliarSegundoApellido { get; set; }
-        public string FamiliarNombres { get; set; }
     
-        public virtual Detencion Detencion { get; set; }
-        public virtual Usuario Usuario { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<BIEN_MOSTRENCO> BIEN_MOSTRENCO { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<EXPEDIENTE> EXPEDIENTE { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<OFICIAL_DETENIDO> OFICIAL_DETENIDO { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<SERVICIO_SOCIAL> SERVICIO_SOCIAL { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<VISITA_DETENIDO> VISITA_DETENIDO { get; set; }
     }
 }

@@ -5,181 +5,1087 @@
     <!-- SSDL content -->
     <edmx:StorageModels>
     <Schema Namespace="SICModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
-        <EntityType Name="Detencion">
+        <EntityType Name="APRESOR">
+          <Key>
+            <PropertyRef Name="IDAPRESOR" />
+          </Key>
+          <Property Name="IDAPRESOR" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IDDETENCION" Type="int" />
+          <Property Name="NOMBRE" Type="varchar" MaxLength="100" />
+          <Property Name="NoEMPLEADO" Type="varchar" MaxLength="10" />
+          <Property Name="GRADO" Type="varchar" MaxLength="100" />
+          <Property Name="CORPORACIÓN" Type="varchar" MaxLength="100" />
+          <Property Name="GRUPO" Type="varchar" MaxLength="100" />
+          <Property Name="TURNO" Type="varchar" MaxLength="20" />
+          <Property Name="UNIDAD" Type="varchar" MaxLength="10" />
+          <Property Name="PRIMER_RESPONDIENTE" Type="bit" />
+          <Property Name="idusuario" Type="int" />
+          <Property Name="MUNICIPIO" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="BIEN_MOSTRENCO">
+          <Key>
+            <PropertyRef Name="IDBIEN" />
+          </Key>
+          <Property Name="IDBIEN" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IDDETENIDO" Type="int" />
+          <Property Name="IDDETENCION" Type="int" />
+          <Property Name="ExpedienteNo" Type="varchar" MaxLength="50" />
+          <Property Name="FechaRegistro" Type="datetime" />
+          <Property Name="HoraRegistro" Type="time" Precision="7" />
+          <Property Name="Descripcion" Type="varchar" MaxLength="3000" />
+          <Property Name="Origen" Type="varchar" MaxLength="500" />
+          <Property Name="Motivo" Type="varchar" MaxLength="1000" />
+          <Property Name="UsuarioRegistro" Type="varchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="Biometricos_Activos">
+          <Key>
+            <PropertyRef Name="IDBiometrico" />
+          </Key>
+          <Property Name="IDBiometrico" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FingerP_MAC" Type="varchar(max)" />
+          <Property Name="UserService" Type="varchar(max)" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'PortalDetenidos.dbo.CAT_Calle' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="CAT_Calle">
+          <Key>
+            <PropertyRef Name="IdCalle" />
+            <PropertyRef Name="Calle" />
+            <PropertyRef Name="IdFracc" />
+          </Key>
+          <Property Name="IdCalle" Type="bigint" Nullable="false" />
+          <Property Name="Calle" Type="varchar" MaxLength="500" Nullable="false" />
+          <Property Name="IdFracc" Type="bigint" Nullable="false" />
+          <Property Name="Latitud" Type="varchar" MaxLength="20" />
+          <Property Name="Longitud" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'PortalDetenidos.dbo.CAT_CAUSA' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="CAT_CAUSA">
+          <Key>
+            <PropertyRef Name="IDCAUSA" />
+          </Key>
+          <Property Name="IDCAUSA" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CAUSA" Type="varchar" MaxLength="200" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6013: La tabla o vista 'PortalDetenidos.dbo.CAT_CLASE' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
+        <EntityType Name="CAT_CLASE">
+          <Property Name="IDCLASE" Type="int" />
+          <Property Name="CLASE" Type="varchar" MaxLength="100" />
+        </EntityType>-->
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'PortalDetenidos.dbo.CAT_CodigoPostal' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="CAT_CodigoPostal">
+          <Key>
+            <PropertyRef Name="IdAsignacion" />
+            <PropertyRef Name="IdFracc" />
+          </Key>
+          <Property Name="IdAsignacion" Type="bigint" Nullable="false" />
+          <Property Name="CodigoPostal" Type="int" />
+          <Property Name="IdFracc" Type="bigint" Nullable="false" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'PortalDetenidos.dbo.CAT_CORPORACION' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="CAT_CORPORACION">
+          <Key>
+            <PropertyRef Name="IDCORPORACION" />
+          </Key>
+          <Property Name="IDCORPORACION" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CORPORACION" Type="varchar" MaxLength="200" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6013: La tabla o vista 'PortalDetenidos.dbo.CAT_Estado' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
+        <EntityType Name="CAT_Estado">
+          <Property Name="IdEstado" Type="float" />
+          <Property Name="Estado" Type="nvarchar" MaxLength="255" />
+          <Property Name="IdNacionalidad" Type="int" />
+        </EntityType>-->
+        <EntityType Name="Cat_Faltas">
+          <Key>
+            <PropertyRef Name="IdFueroComun" />
+          </Key>
+          <Property Name="IdFueroComun" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FueroComun" Type="varchar(max)" />
+          <Property Name="IdTipoFuero" Type="int" />
+          <Property Name="Municipio" Type="nvarchar" MaxLength="10" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'PortalDetenidos.dbo.CAT_Fraccionamiento' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="CAT_Fraccionamiento">
+          <Key>
+            <PropertyRef Name="IdFracc" />
+            <PropertyRef Name="Colonia" />
+            <PropertyRef Name="Municipio" />
+          </Key>
+          <Property Name="IdFracc" Type="bigint" Nullable="false" />
+          <Property Name="Colonia" Type="varchar" MaxLength="500" Nullable="false" />
+          <Property Name="Municipio" Type="varchar" MaxLength="500" Nullable="false" />
+          <Property Name="Latitud" Type="varchar" MaxLength="20" />
+          <Property Name="Longitud" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6013: La tabla o vista 'PortalDetenidos.dbo.Cat_FueroComun' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
+        <EntityType Name="Cat_FueroComun">
+          <Property Name="IdFueroComun" Type="float" />
+          <Property Name="FueroComun" Type="nvarchar" MaxLength="255" />
+          <Property Name="IdTipoFuero" Type="int" />
+        </EntityType>-->
+        <!--Errores durante la generación:
+advertencia 6013: La tabla o vista 'PortalDetenidos.dbo.Cat_FueroFederal' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
+        <EntityType Name="Cat_FueroFederal">
+          <Property Name="IdFueroFederal" Type="float" />
+          <Property Name="FueroFederal" Type="nvarchar" MaxLength="255" />
+          <Property Name="IdTipoFuero" Type="int" />
+        </EntityType>-->
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'PortalDetenidos.dbo.CAT_GRUPO' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="CAT_GRUPO">
+          <Key>
+            <PropertyRef Name="IDGRUPO" />
+          </Key>
+          <Property Name="IDGRUPO" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GRUPO" Type="varchar" MaxLength="200" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6013: La tabla o vista 'PortalDetenidos.dbo.CAT_MARCA' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
+        <EntityType Name="CAT_MARCA">
+          <Property Name="IDMARCA" Type="int" />
+          <Property Name="MARCA" Type="varchar" MaxLength="200" />
+        </EntityType>-->
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'PortalDetenidos.dbo.CAT_Municipio' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="CAT_Municipio">
+          <Key>
+            <PropertyRef Name="Muni" />
+          </Key>
+          <Property Name="Muni" Type="bigint" Nullable="false" />
+          <Property Name="Nombre" Type="nvarchar(max)" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6013: La tabla o vista 'PortalDetenidos.dbo.CAT_Nacionalidad' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
+        <EntityType Name="CAT_Nacionalidad">
+          <Property Name="IdNacionalidad" Type="int" />
+          <Property Name="Nacionalidad" Type="varchar" MaxLength="200" />
+        </EntityType>-->
+        <!--Errores durante la generación:
+advertencia 6013: La tabla o vista 'PortalDetenidos.dbo.CAT_Ocupacion' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
+        <EntityType Name="CAT_Ocupacion">
+          <Property Name="IdOcupacion" Type="int" />
+          <Property Name="Ocupacion" Type="varchar" MaxLength="200" />
+        </EntityType>-->
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'PortalDetenidos.dbo.CAT_OFICIAL' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="CAT_OFICIAL">
+          <Key>
+            <PropertyRef Name="IDOFICIAL" />
+          </Key>
+          <Property Name="IDOFICIAL" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OFICIAL" Type="varchar" MaxLength="200" />
+          <Property Name="NoeMPLEADO" Type="varchar" MaxLength="10" />
+          <Property Name="GRADO" Type="varchar" MaxLength="200" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6013: La tabla o vista 'PortalDetenidos.dbo.CAT_Originario' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
+        <EntityType Name="CAT_Originario">
+          <Property Name="IdMunicipio" Type="int" />
+          <Property Name="Municipio" Type="varchar" MaxLength="200" />
+          <Property Name="IdEstado" Type="int" />
+        </EntityType>-->
+        <!--Errores durante la generación:
+advertencia 6013: La tabla o vista 'PortalDetenidos.dbo.CAT_SEXO' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
+        <EntityType Name="CAT_SEXO">
+          <Property Name="IDSEXO" Type="int" />
+          <Property Name="SEXO" Type="varchar" MaxLength="20" />
+        </EntityType>-->
+        <!--Errores durante la generación:
+advertencia 6013: La tabla o vista 'PortalDetenidos.dbo.CAT_SUBMARCA' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
+        <EntityType Name="CAT_SUBMARCA">
+          <Property Name="IDSUBMARCA" Type="int" />
+          <Property Name="IDMARCA" Type="int" />
+          <Property Name="SUBMARCA" Type="varchar" MaxLength="300" />
+        </EntityType>-->
+        <!--Errores durante la generación:
+advertencia 6013: La tabla o vista 'PortalDetenidos.dbo.CAT_TIPO_VEHICULO' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
+        <EntityType Name="CAT_TIPO_VEHICULO">
+          <Property Name="IDTIPO_VECHICULO" Type="int" />
+          <Property Name="ID_CLASE" Type="int" />
+          <Property Name="TIPO_VEHICULO" Type="varchar" MaxLength="300" />
+        </EntityType>-->
+        <!--Errores durante la generación:
+advertencia 6013: La tabla o vista 'PortalDetenidos.dbo.CAT_TIPOFUERO' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
+        <EntityType Name="CAT_TIPOFUERO">
+          <Property Name="IdTipoFuero" Type="int" />
+          <Property Name="TipoFuero" Type="varchar" MaxLength="20" />
+        </EntityType>-->
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'PortalDetenidos.dbo.CAT_TURNO' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="CAT_TURNO">
+          <Key>
+            <PropertyRef Name="IDTURNO" />
+          </Key>
+          <Property Name="IDTURNO" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TURNO" Type="varchar" MaxLength="200" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'PortalDetenidos.dbo.CAT_UNIDADES' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="CAT_UNIDADES">
+          <Key>
+            <PropertyRef Name="IDUNIDADES" />
+          </Key>
+          <Property Name="IDUNIDADES" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UNIDADES" Type="varchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="COINCIDENCIA">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DetenidoId" Type="int" Nullable="false" />
+          <Property Name="DetenidoCoincidenciaId" Type="int" Nullable="false" />
+          <Property Name="TipoCoincidencia" Type="nvarchar" MaxLength="50" />
+          <Property Name="FechaRegistro" Type="datetime2" Precision="7" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DETENCION">
           <Key>
             <PropertyRef Name="IDDETENCION" />
           </Key>
           <Property Name="IDDETENCION" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="SERIE_MUNICIPIO" Type="varchar" MaxLength="10" />
+          <Property Name="SERIE_MUNICIPIO" Type="varchar" MaxLength="5" />
           <Property Name="CONSECUTIVO" Type="varchar" MaxLength="30" />
           <Property Name="ANO" Type="varchar" MaxLength="4" />
           <Property Name="FECHA_DETENCION" Type="date" />
-          <Property Name="HORA_DETENCION" Type="varchar" MaxLength="8" />
-          <Property Name="FUERO" Type="varchar" MaxLength="50" />
+          <Property Name="HORA_DETENCION" Type="varchar" MaxLength="5" />
+          <Property Name="FUERO" Type="varchar" MaxLength="30" />
           <Property Name="NoDETENIDOS" Type="int" />
           <Property Name="CALLE" Type="varchar" MaxLength="200" />
           <Property Name="COLONIA" Type="varchar" MaxLength="200" />
-          <Property Name="CP" Type="varchar" MaxLength="10" />
+          <Property Name="CP" Type="varchar" MaxLength="200" />
           <Property Name="MUNICIPIO" Type="varchar" MaxLength="200" />
-          <Property Name="HECHO" Type="varchar(max)" />
+          <Property Name="HECHO" Type="varchar" MaxLength="5000" />
           <Property Name="CAUSA" Type="varchar" MaxLength="200" />
-          <Property Name="OBSERVACIONES" Type="varchar(max)" />
+          <Property Name="OBSERVACIONES" Type="varchar" MaxLength="5000" />
           <Property Name="VECHICULO" Type="bit" />
           <Property Name="NUMEXT" Type="int" />
-          <Property Name="NUMINT" Type="varchar" MaxLength="10" />
+          <Property Name="NUMINT" Type="varchar" MaxLength="5" />
+          <Property Name="Gramos" Type="numeric" Precision="8" Scale="4" />
           <Property Name="Mes" Type="varchar" MaxLength="20" />
           <Property Name="Dia" Type="varchar" MaxLength="20" />
+          <Property Name="Feria" Type="bit" />
           <Property Name="Latitud" Type="varchar" MaxLength="20" />
           <Property Name="Longitud" Type="varchar" MaxLength="20" />
+          <Property Name="Aseguramientos" Type="varchar" MaxLength="3000" />
+          <Property Name="Envoltorios" Type="varchar" MaxLength="500" />
+          <Property Name="Armas" Type="varchar" MaxLength="500" />
+          <Property Name="Cartuchos" Type="varchar" MaxLength="500" />
           <Property Name="FueroDescripcion" Type="varchar(max)" />
-          <Property Name="idUsuarioCrea" Type="int" />
-          <Property Name="idUsuarioTraslada" Type="int" />
+          <Property Name="Cargadores" Type="varchar" MaxLength="500" />
+          <Property Name="OficialTraslada" Type="varchar" MaxLength="200" />
         </EntityType>
-        <EntityType Name="Detenido">
+        <EntityType Name="DETENIDO">
           <Key>
             <PropertyRef Name="IDDETENIDO" />
           </Key>
           <Property Name="IDDETENIDO" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="IDDETENCION" Type="int" />
-          <Property Name="SERIE_MUNICIPIO" Type="varchar" MaxLength="10" />
           <Property Name="NOMBRE" Type="varchar" MaxLength="100" />
           <Property Name="ALIAS" Type="varchar" MaxLength="100" />
           <Property Name="EDAD" Type="varchar" MaxLength="3" />
           <Property Name="ORIGINARIO" Type="varchar" MaxLength="200" />
-          <Property Name="SEXO" Type="varchar" MaxLength="20" />
-          <Property Name="FECHA_NACIMIENTO" Type="varchar" MaxLength="50" />
+          <Property Name="SEXO" Type="varchar" MaxLength="200" />
+          <Property Name="FECHA_NACIMIENTO" Type="varchar" MaxLength="30" />
           <Property Name="CALLE" Type="varchar" MaxLength="200" />
           <Property Name="COLONIA" Type="varchar" MaxLength="200" />
-          <Property Name="CP" Type="varchar" MaxLength="10" />
+          <Property Name="CP" Type="varchar" MaxLength="200" />
           <Property Name="MUNICIPIO" Type="varchar" MaxLength="200" />
           <Property Name="NUMEXT" Type="int" />
-          <Property Name="NUMINT" Type="varchar" MaxLength="10" />
-          <Property Name="Ap_Paterno" Type="varchar" MaxLength="50" />
-          <Property Name="Ap_Materno" Type="varchar" MaxLength="50" />
+          <Property Name="NUMINT" Type="varchar" MaxLength="5" />
+          <Property Name="Ap_Paterno" Type="varchar" MaxLength="30" />
+          <Property Name="Ap_Materno" Type="varchar" MaxLength="30" />
           <Property Name="Ocupacion" Type="varchar" MaxLength="100" />
-          <Property Name="CaracteristicasDetenido" Type="varchar(max)" />
+          <Property Name="CaracteristicasDetenido" Type="varchar" MaxLength="3000" />
           <Property Name="Estado" Type="varchar" MaxLength="50" />
           <Property Name="Folio" Type="varchar" MaxLength="50" />
-          <Property Name="Situacion" Type="varchar" MaxLength="10" />
+          <Property Name="Situacion" Type="varchar" MaxLength="1" />
           <Property Name="Telefono" Type="varchar" MaxLength="20" />
-          <Property Name="Estatus" Type="varchar" MaxLength="20" />
-          <Property Name="FechaRegistro" Type="datetime2" Precision="7" />
-          <Property Name="idusuario" Type="int" />
+          <Property Name="Estatus" Type="varchar" MaxLength="10" />
+          <Property Name="FechaRegistro" Type="datetime" />
+          <Property Name="UsuarioRegistro" Type="varchar" MaxLength="100" />
           <Property Name="RFC" Type="varchar" MaxLength="20" />
           <Property Name="CURP" Type="varchar" MaxLength="20" />
-          <Property Name="estadoOrigen" Type="varchar" MaxLength="100" />
-          <Property Name="Nacionalidad" Type="varchar" MaxLength="50" />
-          <Property Name="TipoDocumentoIdentificacion" Type="varchar" MaxLength="50" />
-          <Property Name="OtroDocumentoIdentificacion" Type="varchar" MaxLength="100" />
-          <Property Name="TieneLesionesVisibles" Type="bit" />
-          <Property Name="CualesLesiones" Type="varchar" MaxLength="200" />
-          <Property Name="EsGrupoVulnerable" Type="bit" />
-          <Property Name="CualGrupoVulnerable" Type="varchar" MaxLength="200" />
-          <Property Name="EsGrupoDelictivo" Type="bit" />
-          <Property Name="CualGrupoDelictivo" Type="varchar" MaxLength="200" />
-          <Property Name="TienePadecimiento" Type="bit" />
-          <Property Name="CualPadecimiento" Type="varchar" MaxLength="200" />
-          <Property Name="FamiliarPrimerApellido" Type="varchar" MaxLength="50" />
-          <Property Name="FamiliarSegundoApellido" Type="varchar" MaxLength="50" />
-          <Property Name="FamiliarNombres" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="DICTAMEN_MEDICO">
+          <Key>
+            <PropertyRef Name="IDDICTAMEN" />
+          </Key>
+          <Property Name="IDDICTAMEN" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IDDETENIDO" Type="int" />
+          <Property Name="IDDETENCION" Type="int" />
+          <Property Name="IDMEDICO" Type="int" />
+          <Property Name="SATO2" Type="varchar" MaxLength="20" />
+          <Property Name="Glucosa" Type="varchar" MaxLength="20" />
+          <Property Name="TA" Type="varchar" MaxLength="20" />
+          <Property Name="FC" Type="varchar" MaxLength="20" />
+          <Property Name="TEMP" Type="varchar" MaxLength="20" />
+          <Property Name="Respiraciones" Type="varchar" MaxLength="20" />
+          <Property Name="Conciencia" Type="varchar" MaxLength="50" />
+          <Property Name="AlientoAlcoholico" Type="bit" Nullable="false" />
+          <Property Name="IntoxicacionDrogas" Type="bit" Nullable="false" />
+          <Property Name="Agitacion" Type="bit" Nullable="false" />
+          <Property Name="Ansiedad" Type="bit" Nullable="false" />
+          <Property Name="Depresion" Type="bit" Nullable="false" />
+          <Property Name="IdeasSuicidas" Type="bit" Nullable="false" />
+          <Property Name="Enfermedades" Type="varchar(max)" />
+          <Property Name="Tratamiento" Type="varchar(max)" />
+          <Property Name="ExploracionFisica" Type="varchar(max)" />
+          <Property Name="Diagnostico" Type="varchar(max)" />
+          <Property Name="Recomendaciones" Type="varchar(max)" />
+          <Property Name="FechaDictamen" Type="datetime" />
+          <Property Name="TipoDictamen" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="EXPEDIENTE">
+          <Key>
+            <PropertyRef Name="IDEXPEDIENTE" />
+          </Key>
+          <Property Name="IDEXPEDIENTE" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IDDETENIDO" Type="int" />
+          <Property Name="IDMEDICO" Type="int" />
+          <Property Name="ExpedienteNo" Type="varchar" MaxLength="50" />
+          <Property Name="FolioSispem" Type="varchar" MaxLength="50" />
+          <Property Name="FechaCreacion" Type="datetime" />
+          <Property Name="Tipo" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'PortalDetenidos.dbo.FERIA_2023' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="FERIA_2023">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="Columna1" Type="nvarchar" MaxLength="255" />
+          <Property Name="FOLIO" Type="float" />
+          <Property Name="FECHA" Type="datetime" />
+          <Property Name="AÑO" Type="float" />
+          <Property Name="MES" Type="nvarchar" MaxLength="255" />
+          <Property Name="DIA DE LA SEMANA" Type="nvarchar" MaxLength="255" />
+          <Property Name="HORA" Type="datetime" />
+          <Property Name="DOMICILIO DETENCION" Type="nvarchar" MaxLength="255" />
+          <Property Name="COLONIA DETENCION" Type="nvarchar" MaxLength="255" />
+          <Property Name="CORDENADA" Type="nvarchar" MaxLength="255" />
+          <Property Name="DEPENDENCIA" Type="nvarchar" MaxLength="255" />
+          <Property Name="OFICIAL APREHENSOR" Type="nvarchar" MaxLength="255" />
+          <Property Name="MOTIVO" Type="nvarchar" MaxLength="255" />
+          <Property Name="FUERO" Type="nvarchar" MaxLength="255" />
+          <Property Name="NOMBRE COMPLETO" Type="nvarchar" MaxLength="255" />
+          <Property Name="ALIAS" Type="nvarchar" MaxLength="255" />
+          <Property Name="EDAD" Type="float" />
+          <Property Name="GENERO" Type="nvarchar" MaxLength="255" />
+          <Property Name="DOMICILIO" Type="nvarchar" MaxLength="255" />
+          <Property Name="COLONIA" Type="nvarchar" MaxLength="255" />
+          <Property Name="ESTADO" Type="nvarchar" MaxLength="255" />
+          <Property Name="ORIGINARIO" Type="nvarchar" MaxLength="255" />
+          <Property Name="OCUPACION" Type="nvarchar" MaxLength="255" />
+          <Property Name="ASEGURAMIENTOS" Type="nvarchar" MaxLength="255" />
+          <Property Name="ENVOLTORIOS" Type="nvarchar" MaxLength="255" />
+          <Property Name="GRAMOS" Type="nvarchar" MaxLength="255" />
+          <Property Name="ARMAS" Type="nvarchar" MaxLength="255" />
+          <Property Name="CARTUCHOS" Type="nvarchar" MaxLength="255" />
+          <Property Name="VEHICULOS" Type="nvarchar" MaxLength="255" />
+          <Property Name="JUEZ CALIFICA" Type="nvarchar" MaxLength="255" />
+          <Property Name="OBSERVACION" Type="nvarchar" MaxLength="255" />
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'PortalDetenidos.dbo.Feria2024' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="Feria2024">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="FOLIO" Type="varchar" MaxLength="30" />
+          <Property Name="FECHA" Type="datetime" />
+          <Property Name="ANO" Type="float" />
+          <Property Name="MES" Type="nvarchar" MaxLength="255" />
+          <Property Name="DIA DE LA SEMANA" Type="nvarchar" MaxLength="255" />
+          <Property Name="HORA" Type="datetime" />
+          <Property Name="TURNO" Type="float" />
+          <Property Name="DOMICILIO DETENCION" Type="nvarchar" MaxLength="500" />
+          <Property Name="COLONIA DETENCION" Type="nvarchar" MaxLength="500" />
+          <Property Name="CORDENADA" Type="nvarchar" MaxLength="255" />
+          <Property Name="X" Type="varchar" MaxLength="20" />
+          <Property Name="Y" Type="varchar" MaxLength="20" />
+          <Property Name="SECTOR" Type="varchar" MaxLength="15" />
+          <Property Name="DESTACAMENTO" Type="nvarchar" MaxLength="255" />
+          <Property Name="GRUPO ESPECIAL" Type="nvarchar" MaxLength="255" />
+          <Property Name="OFICIAL APREHENSOR" Type="nvarchar" MaxLength="255" />
+          <Property Name="MOTIVO" Type="nvarchar" MaxLength="255" />
+          <Property Name="FUERO" Type="nvarchar" MaxLength="255" />
+          <Property Name="CLAVE" Type="varchar" MaxLength="15" />
+          <Property Name="CATALOGO" Type="nvarchar" MaxLength="255" />
+          <Property Name="NOMBRE COMPLETO" Type="nvarchar" MaxLength="255" />
+          <Property Name="ALIAS" Type="nvarchar" MaxLength="255" />
+          <Property Name="EDAD" Type="float" />
+          <Property Name="GENERO" Type="nvarchar" MaxLength="255" />
+          <Property Name="DOMICILIO" Type="nvarchar" MaxLength="500" />
+          <Property Name="COLONIA" Type="nvarchar" MaxLength="255" />
+          <Property Name="X2" Type="nvarchar" MaxLength="255" />
+          <Property Name="Y2" Type="nvarchar" MaxLength="255" />
+          <Property Name="OCUPACION" Type="nvarchar" MaxLength="255" />
+          <Property Name="ASEGURAMIENTOS" Type="nvarchar" MaxLength="255" />
+          <Property Name="ASEGURAMIENTOS 2" Type="nvarchar" MaxLength="255" />
+          <Property Name="ASEGURAMIENTOS 3" Type="nvarchar" MaxLength="255" />
+          <Property Name="ENVOLTORIOS" Type="nvarchar" MaxLength="255" />
+          <Property Name="GRAMOS" Type="nvarchar" MaxLength="255" />
+          <Property Name="ARMAS" Type="nvarchar" MaxLength="255" />
+          <Property Name="CARTUCHOS" Type="nvarchar" MaxLength="255" />
+          <Property Name="CONDICION" Type="nvarchar" MaxLength="255" />
+          <Property Name="PARENTEZCO VIO FAM" Type="nvarchar" MaxLength="255" />
+          <Property Name="GIRO ROB COM" Type="nvarchar" MaxLength="255" />
+          <Property Name="FALTA DELITO" Type="nvarchar(max)" />
+          <Property Name="JUEZ CALIFICA" Type="nvarchar" MaxLength="255" />
+          <Property Name="OBSERVACION" Type="nvarchar" MaxLength="255" />
+          <Property Name="MUNICIPIO" Type="nvarchar" MaxLength="255" />
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+        </EntityType>
+        <EntityType Name="FOTO">
+          <Key>
+            <PropertyRef Name="IDFOTO" />
+          </Key>
+          <Property Name="IDFOTO" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IDDETENIDO" Type="int" />
+          <Property Name="FOTO" Type="varchar(max)" />
+          <Property Name="FEHCA" Type="date" />
+          <Property Name="TIPO" Type="varchar" MaxLength="250" />
+          <Property Name="VECTOR_EMBEDDING" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="FOTO_BIEN">
+          <Key>
+            <PropertyRef Name="IDFOTO_BIEN" />
+          </Key>
+          <Property Name="IDFOTO_BIEN" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IDBIEN" Type="int" Nullable="false" />
+          <Property Name="RutaImagen" Type="varchar" MaxLength="1000" />
+          <Property Name="DescripcionFoto" Type="varchar" MaxLength="500" />
+          <Property Name="FechaCaptura" Type="datetime" />
+          <Property Name="IDDETENIDO" Type="int" />
+          <Property Name="UsuarioRegistro" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="Huella">
+          <Key>
+            <PropertyRef Name="IdHuella" />
+          </Key>
+          <Property Name="IdHuella" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdDetenido" Type="int" />
+          <Property Name="Huellas" Type="text" />
+          <Property Name="VECTOR_EMBEDDING" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="MEDICO">
+          <Key>
+            <PropertyRef Name="IDMEDICO" />
+          </Key>
+          <Property Name="IDMEDICO" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NOMBRE" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="REG_SSA" Type="varchar" MaxLength="50" />
+          <Property Name="CEDULA_PROFESIONAL" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="MINISTERIO_PUBLICO">
+          <Key>
+            <PropertyRef Name="IDMINISTERIO_PUBLICO" />
+          </Key>
+          <Property Name="IDMINISTERIO_PUBLICO" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IDDETENCION" Type="int" />
+          <Property Name="RECIBEMP" Type="bit" />
+          <Property Name="CAUSA_NO_RECIBE" Type="varchar" MaxLength="5000" />
+          <Property Name="FECHA_RECEPCION" Type="date" />
+          <Property Name="HORA_RECEPCION" Type="varchar" MaxLength="5" />
+          <Property Name="EVIDENCIA" Type="bit" />
+          <Property Name="IPH" Type="bit" />
+          <Property Name="AFECTADO" Type="bit" />
+          <Property Name="CI" Type="bit" />
+          <Property Name="NoCI" Type="varchar" MaxLength="35" />
+          <Property Name="Juez" Type="varchar" MaxLength="200" />
+          <Property Name="RND" Type="varchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="Modulos">
           <Key>
             <PropertyRef Name="idModulo" />
           </Key>
           <Property Name="idModulo" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Modulo" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Modulo" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6013: La tabla o vista 'PortalDetenidos.dbo.NotificacionMsj' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
+        <EntityType Name="NotificacionMsj">
+          <Property Name="Mensaje" Type="nvarchar" MaxLength="150" />
+        </EntityType>-->
+        <EntityType Name="OFICIAL_DETENIDO">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IDAPRESOR" Type="int" />
+          <Property Name="IDDETENIDO" Type="int" />
+          <Property Name="Folio" Type="varchar" MaxLength="50" />
+          <Property Name="Fecha" Type="datetime" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6013: La tabla o vista 'PortalDetenidos.dbo.'para portal detenidos$'' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
+        <EntityType Name="'para portal detenidos$'">
+          <Property Name="FOLIO" Type="float" />
+          <Property Name="FECHA" Type="datetime" />
+          <Property Name="ANO" Type="float" />
+          <Property Name="MES" Type="nvarchar" MaxLength="255" />
+          <Property Name="DIA DE LA SEMANA" Type="nvarchar" MaxLength="255" />
+          <Property Name="HORA" Type="datetime" />
+          <Property Name="TURNO" Type="float" />
+          <Property Name="DOMICILIO DETENCION" Type="nvarchar" MaxLength="255" />
+          <Property Name="COLONIA DETENCION" Type="nvarchar" MaxLength="255" />
+          <Property Name="CORDENADA" Type="nvarchar" MaxLength="255" />
+          <Property Name="X" Type="float" />
+          <Property Name="Y" Type="float" />
+          <Property Name="SECTOR" Type="float" />
+          <Property Name="DESTACAMENTO" Type="nvarchar" MaxLength="255" />
+          <Property Name="GRUPO ESPECIAL" Type="nvarchar" MaxLength="255" />
+          <Property Name="OFICIAL APREHENSOR" Type="nvarchar" MaxLength="255" />
+          <Property Name="MOTIVO" Type="nvarchar" MaxLength="255" />
+          <Property Name="FUERO" Type="nvarchar" MaxLength="255" />
+          <Property Name="CLAVE" Type="float" />
+          <Property Name="CATALOGO" Type="nvarchar" MaxLength="255" />
+          <Property Name="NOMBRE COMPLETO" Type="nvarchar" MaxLength="255" />
+          <Property Name="ALIAS" Type="nvarchar" MaxLength="255" />
+          <Property Name="EDAD" Type="float" />
+          <Property Name="GENERO" Type="nvarchar" MaxLength="255" />
+          <Property Name="DOMICILIO" Type="nvarchar" MaxLength="255" />
+          <Property Name="COLONIA" Type="nvarchar" MaxLength="255" />
+          <Property Name="X2" Type="nvarchar" MaxLength="255" />
+          <Property Name="Y2" Type="nvarchar" MaxLength="255" />
+          <Property Name="OCUPACION" Type="nvarchar" MaxLength="255" />
+          <Property Name="ASEGURAMIENTOS" Type="nvarchar" MaxLength="255" />
+          <Property Name="ASEGURAMIENTOS 2" Type="nvarchar" MaxLength="255" />
+          <Property Name="ASEGURAMIENTOS 3" Type="nvarchar" MaxLength="255" />
+          <Property Name="ENVOLTORIOS" Type="nvarchar" MaxLength="255" />
+          <Property Name="GRAMOS" Type="nvarchar" MaxLength="255" />
+          <Property Name="ARMAS" Type="nvarchar" MaxLength="255" />
+          <Property Name="CARTUCHOS" Type="nvarchar" MaxLength="255" />
+          <Property Name="CONDICION" Type="nvarchar" MaxLength="255" />
+          <Property Name="PARENTEZCO VIO FAM" Type="nvarchar" MaxLength="255" />
+          <Property Name="GIRO ROB COM" Type="nvarchar" MaxLength="255" />
+          <Property Name="FALTA DELITO" Type="nvarchar" MaxLength="255" />
+          <Property Name="JUEZ CALIFICA" Type="nvarchar" MaxLength="255" />
+          <Property Name="OBSERVACION" Type="nvarchar" MaxLength="255" />
+          <Property Name="MUNICIPIO" Type="nvarchar" MaxLength="255" />
+        </EntityType>-->
+        <EntityType Name="PUSH_SUBSCRIPTION">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Endpoint" Type="nvarchar" MaxLength="1000" Nullable="false" />
+          <Property Name="P256DH" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="Auth" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="UserId" Type="nvarchar" MaxLength="100" />
+          <Property Name="DateCreated" Type="datetime2" Precision="7" Nullable="false" />
+        </EntityType>
+        <EntityType Name="RESOLUCION_JUEZ">
+          <Key>
+            <PropertyRef Name="IdResolucionJuez" />
+          </Key>
+          <Property Name="IdResolucionJuez" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdDetencion" Type="int" Nullable="false" />
+          <Property Name="TieneTrabajoComunitario" Type="bit" Nullable="false" />
+          <Property Name="HorasTrabajoComunitario" Type="int" />
+          <Property Name="HorasArresto" Type="int" />
+          <Property Name="FechaInicioArresto" Type="date" />
+          <Property Name="HoraInicioArresto" Type="varchar" MaxLength="5" />
+          <Property Name="FechaTerminoArresto" Type="date" />
+          <Property Name="HoraTerminoArresto" Type="varchar" MaxLength="5" />
+          <Property Name="UnidadesMulta" Type="int" />
+          <Property Name="MontoMulta" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="FechaRegistro" Type="datetime" Nullable="false" />
+          <Property Name="UsuarioRegistro" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="SERVICIO_SOCIAL">
+          <Key>
+            <PropertyRef Name="ID_SERVICIO_SOCIAL" />
+          </Key>
+          <Property Name="ID_SERVICIO_SOCIAL" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IDDETENIDO" Type="int" />
+          <Property Name="ExpedienteNo" Type="varchar" MaxLength="50" />
+          <Property Name="FechaRegistro" Type="datetime2" Precision="7" />
+          <Property Name="Nombre" Type="varchar" MaxLength="200" />
+          <Property Name="FechaNacimiento" Type="varchar" MaxLength="50" />
+          <Property Name="Edad" Type="varchar" MaxLength="3" />
+          <Property Name="Nacionalidad" Type="varchar" MaxLength="100" />
+          <Property Name="LugarNacimiento" Type="varchar" MaxLength="200" />
+          <Property Name="Domicilio" Type="varchar" MaxLength="300" />
+          <Property Name="ColoniaFracc" Type="varchar" MaxLength="200" />
+          <Property Name="Municipio" Type="varchar" MaxLength="200" />
+          <Property Name="EstadoCivil" Type="varchar" MaxLength="50" />
+          <Property Name="Ocupacion" Type="varchar" MaxLength="100" />
+          <Property Name="Escolaridad" Type="varchar" MaxLength="100" />
+          <Property Name="Telefono" Type="varchar" MaxLength="20" />
+          <Property Name="EstructuraFamiliarJson" Type="varchar(max)" />
+          <Property Name="IngresoMensual" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="DependientesEconomicos" Type="int" />
+          <Property Name="GastoAlimentacion" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="GastoEducacion" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="GastoTransporte" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="GastoAgua" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="GastoLuz" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="GastoGas" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="GastoSalud" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="GastoOtro" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="EgresoMensual" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="TenenciaVivienda" Type="varchar" MaxLength="50" />
+          <Property Name="ServicioSalud" Type="varchar" MaxLength="50" />
+          <Property Name="NivelSocioeconomico" Type="varchar" MaxLength="50" />
+          <Property Name="DiagnosticoSocialTexto" Type="varchar(max)" />
+          <Property Name="UsuarioRegistro" Type="varchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="SYS_ERROR_LOG">
+          <Key>
+            <PropertyRef Name="IdError" />
+          </Key>
+          <Property Name="IdError" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CorrelationId" Type="nvarchar" MaxLength="20" />
+          <Property Name="Operacion" Type="nvarchar" MaxLength="50" />
+          <Property Name="Modulo" Type="nvarchar" MaxLength="120" />
+          <Property Name="Ruta" Type="nvarchar" MaxLength="500" />
+          <Property Name="MetodoHttp" Type="nvarchar" MaxLength="10" />
+          <Property Name="Mensaje" Type="nvarchar(max)" />
+          <Property Name="MensajeInterno" Type="nvarchar(max)" />
+          <Property Name="StackTrace" Type="nvarchar" MaxLength="4000" />
+          <Property Name="RequestJson" Type="nvarchar(max)" />
+          <Property Name="Usuario" Type="nvarchar" MaxLength="150" />
+          <Property Name="IpCliente" Type="nvarchar" MaxLength="50" />
+          <Property Name="FechaHora" Type="datetime2" Precision="7" Nullable="false" />
+          <Property Name="Severidad" Type="nvarchar" MaxLength="20" />
+          <Property Name="Revisado" Type="bit" Nullable="false" />
+          <Property Name="NotasRevision" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
         </EntityType>
         <EntityType Name="Usuario">
           <Key>
             <PropertyRef Name="idUsuario" />
           </Key>
           <Property Name="idUsuario" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Usuario" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="Contrasena" Type="varchar" MaxLength="500" Nullable="false" />
-          <Property Name="App" Type="varchar" MaxLength="50" />
-          <Property Name="Apm" Type="varchar" MaxLength="50" />
-          <Property Name="Nombre" Type="varchar" MaxLength="50" />
-          <Property Name="Grupo" Type="varchar" MaxLength="50" />
-          <Property Name="Unidad" Type="varchar" MaxLength="50" />
-          <Property Name="Corporacion" Type="varchar" MaxLength="50" />
-          <Property Name="Municipio" Type="varchar" MaxLength="50" />
-          <Property Name="Turno" Type="varchar" MaxLength="30" />
-          <Property Name="Grado" Type="varchar" MaxLength="50" />
-          <Property Name="Rol" Type="varchar" MaxLength="50" />
-          <Property Name="Estatus" Type="bit" Nullable="false" />
+          <Property Name="Usuario" Type="varchar" MaxLength="50" />
+          <Property Name="Contrasena" Type="varchar" MaxLength="500" />
+          <Property Name="App" Type="varchar" MaxLength="180" />
+          <Property Name="Apm" Type="varchar" MaxLength="180" />
+          <Property Name="Nombre" Type="varchar" MaxLength="200" />
+          <Property Name="Grupo" Type="varchar" MaxLength="80" />
+          <Property Name="Unidad" Type="varchar" MaxLength="80" />
+          <Property Name="Corporacion" Type="varchar" MaxLength="80" />
+          <Property Name="Municipio" Type="varchar" MaxLength="80" />
+          <Property Name="Turno" Type="varchar" MaxLength="60" />
+          <Property Name="Grado" Type="varchar" MaxLength="80" />
+          <Property Name="Rol" Type="varchar" MaxLength="30" />
+          <Property Name="Estatus" Type="bit" />
           <Property Name="Cedula" Type="varchar" MaxLength="50" />
           <Property Name="SSA" Type="varchar" MaxLength="50" />
-          <Property Name="NoEmpleado" Type="int" />
         </EntityType>
-        <Association Name="FK_DETENCION_UsuarioCrea">
-          <End Role="Usuario" Type="Self.Usuario" Multiplicity="0..1" />
-          <End Role="Detencion" Type="Self.Detencion" Multiplicity="*" />
+        <EntityType Name="Usuario_Modulos">
+          <Key>
+            <PropertyRef Name="idUsuarioModulo" />
+          </Key>
+          <Property Name="idUsuarioModulo" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="idUsuario" Type="int" />
+          <Property Name="idModulo" Type="int" />
+        </EntityType>
+        <EntityType Name="VEHICULO">
+          <Key>
+            <PropertyRef Name="IDVEHICULO" />
+          </Key>
+          <Property Name="IDVEHICULO" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IDDETENCION" Type="int" />
+          <Property Name="MARCA" Type="varchar" MaxLength="100" />
+          <Property Name="SUBMARCA" Type="varchar" MaxLength="100" />
+          <Property Name="MODELO" Type="int" />
+          <Property Name="SERIE" Type="varchar" MaxLength="20" />
+          <Property Name="TIPO" Type="varchar" MaxLength="100" />
+          <Property Name="CLASE" Type="varchar" MaxLength="100" />
+          <Property Name="Placa" Type="varchar" MaxLength="10" />
+          <Property Name="Color" Type="varchar" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="VISITA_DETENIDO">
+          <Key>
+            <PropertyRef Name="IdVisita" />
+          </Key>
+          <Property Name="IdVisita" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdDetenido" Type="int" Nullable="false" />
+          <Property Name="NombreVisitante" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="Parentesco" Type="varchar" MaxLength="50" />
+          <Property Name="FechaVisita" Type="date" Nullable="false" />
+          <Property Name="HoraInicio" Type="varchar" MaxLength="5" />
+          <Property Name="HoraFin" Type="varchar" MaxLength="5" />
+          <Property Name="Observaciones" Type="varchar" MaxLength="500" />
+          <Property Name="FechaRegistro" Type="datetime" Nullable="false" />
+          <Property Name="UsuarioRegistro" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <Association Name="FK__BIEN_MOST__IDDET__339FAB6E">
+          <End Role="DETENIDO" Type="Self.DETENIDO" Multiplicity="0..1" />
+          <End Role="BIEN_MOSTRENCO" Type="Self.BIEN_MOSTRENCO" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="Usuario">
-              <PropertyRef Name="idUsuario" />
+            <Principal Role="DETENIDO">
+              <PropertyRef Name="IDDETENIDO" />
             </Principal>
-            <Dependent Role="Detencion">
-              <PropertyRef Name="idUsuarioCrea" />
+            <Dependent Role="BIEN_MOSTRENCO">
+              <PropertyRef Name="IDDETENIDO" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_DETENCION_UsuarioTraslada">
-          <End Role="Usuario" Type="Self.Usuario" Multiplicity="0..1" />
-          <End Role="Detencion" Type="Self.Detencion" Multiplicity="*" />
+        <Association Name="FK__BIEN_MOST__IDDET__3493CFA7">
+          <End Role="DETENCION" Type="Self.DETENCION" Multiplicity="0..1" />
+          <End Role="BIEN_MOSTRENCO" Type="Self.BIEN_MOSTRENCO" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="Usuario">
-              <PropertyRef Name="idUsuario" />
-            </Principal>
-            <Dependent Role="Detencion">
-              <PropertyRef Name="idUsuarioTraslada" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_DETENIDO_DETENCION">
-          <End Role="Detencion" Type="Self.Detencion" Multiplicity="0..1" />
-          <End Role="Detenido" Type="Self.Detenido" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Detencion">
+            <Principal Role="DETENCION">
               <PropertyRef Name="IDDETENCION" />
             </Principal>
-            <Dependent Role="Detenido">
+            <Dependent Role="BIEN_MOSTRENCO">
               <PropertyRef Name="IDDETENCION" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_DETENIDO_Usuario">
-          <End Role="Usuario" Type="Self.Usuario" Multiplicity="0..1" />
-          <End Role="Detenido" Type="Self.Detenido" Multiplicity="*" />
+        <Association Name="FK__EXPEDIENT__IDDET__25518C17">
+          <End Role="DETENIDO" Type="Self.DETENIDO" Multiplicity="0..1" />
+          <End Role="EXPEDIENTE" Type="Self.EXPEDIENTE" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="Usuario">
-              <PropertyRef Name="idUsuario" />
+            <Principal Role="DETENIDO">
+              <PropertyRef Name="IDDETENIDO" />
             </Principal>
-            <Dependent Role="Detenido">
-              <PropertyRef Name="idusuario" />
+            <Dependent Role="EXPEDIENTE">
+              <PropertyRef Name="IDDETENIDO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__EXPEDIENT__IDMED__2645B050">
+          <End Role="MEDICO" Type="Self.MEDICO" Multiplicity="0..1" />
+          <End Role="EXPEDIENTE" Type="Self.EXPEDIENTE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MEDICO">
+              <PropertyRef Name="IDMEDICO" />
+            </Principal>
+            <Dependent Role="EXPEDIENTE">
+              <PropertyRef Name="IDMEDICO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OFICIAL_D__IDAPR__29221CFB">
+          <End Role="APRESOR" Type="Self.APRESOR" Multiplicity="0..1" />
+          <End Role="OFICIAL_DETENIDO" Type="Self.OFICIAL_DETENIDO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="APRESOR">
+              <PropertyRef Name="IDAPRESOR" />
+            </Principal>
+            <Dependent Role="OFICIAL_DETENIDO">
+              <PropertyRef Name="IDAPRESOR" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OFICIAL_D__IDDET__2A164134">
+          <End Role="DETENIDO" Type="Self.DETENIDO" Multiplicity="0..1" />
+          <End Role="OFICIAL_DETENIDO" Type="Self.OFICIAL_DETENIDO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DETENIDO">
+              <PropertyRef Name="IDDETENIDO" />
+            </Principal>
+            <Dependent Role="OFICIAL_DETENIDO">
+              <PropertyRef Name="IDDETENIDO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__RESOLUCIO__IdDet__51300E55">
+          <End Role="DETENCION" Type="Self.DETENCION" Multiplicity="1" />
+          <End Role="RESOLUCION_JUEZ" Type="Self.RESOLUCION_JUEZ" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DETENCION">
+              <PropertyRef Name="IDDETENCION" />
+            </Principal>
+            <Dependent Role="RESOLUCION_JUEZ">
+              <PropertyRef Name="IdDetencion" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__RESOLUCIO__IdDet__5CA1C101">
+          <End Role="DETENCION" Type="Self.DETENCION" Multiplicity="1" />
+          <End Role="RESOLUCION_JUEZ" Type="Self.RESOLUCION_JUEZ" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DETENCION">
+              <PropertyRef Name="IDDETENCION" />
+            </Principal>
+            <Dependent Role="RESOLUCION_JUEZ">
+              <PropertyRef Name="IdDetencion" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__SERVICIO___IDDET__30C33EC3">
+          <End Role="DETENIDO" Type="Self.DETENIDO" Multiplicity="0..1" />
+          <End Role="SERVICIO_SOCIAL" Type="Self.SERVICIO_SOCIAL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DETENIDO">
+              <PropertyRef Name="IDDETENIDO" />
+            </Principal>
+            <Dependent Role="SERVICIO_SOCIAL">
+              <PropertyRef Name="IDDETENIDO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__VISITA_DE__IdDet__55F4C372">
+          <End Role="DETENIDO" Type="Self.DETENIDO" Multiplicity="1" />
+          <End Role="VISITA_DETENIDO" Type="Self.VISITA_DETENIDO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DETENIDO">
+              <PropertyRef Name="IDDETENIDO" />
+            </Principal>
+            <Dependent Role="VISITA_DETENIDO">
+              <PropertyRef Name="IdDetenido" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FOTO_BIEN_BIEN">
+          <End Role="BIEN_MOSTRENCO" Type="Self.BIEN_MOSTRENCO" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="FOTO_BIEN" Type="Self.FOTO_BIEN" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BIEN_MOSTRENCO">
+              <PropertyRef Name="IDBIEN" />
+            </Principal>
+            <Dependent Role="FOTO_BIEN">
+              <PropertyRef Name="IDBIEN" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
         <EntityContainer Name="SICModelStoreContainer">
-          <EntitySet Name="Detencion" EntityType="Self.Detencion" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="Detenido" EntityType="Self.Detenido" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="APRESOR" EntityType="Self.APRESOR" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BIEN_MOSTRENCO" EntityType="Self.BIEN_MOSTRENCO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Biometricos_Activos" EntityType="Self.Biometricos_Activos" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Cat_Faltas" EntityType="Self.Cat_Faltas" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="COINCIDENCIA" EntityType="Self.COINCIDENCIA" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DETENCION" EntityType="Self.DETENCION" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DETENIDO" EntityType="Self.DETENIDO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DICTAMEN_MEDICO" EntityType="Self.DICTAMEN_MEDICO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EXPEDIENTE" EntityType="Self.EXPEDIENTE" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="FOTO" EntityType="Self.FOTO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="FOTO_BIEN" EntityType="Self.FOTO_BIEN" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Huella" EntityType="Self.Huella" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MEDICO" EntityType="Self.MEDICO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MINISTERIO_PUBLICO" EntityType="Self.MINISTERIO_PUBLICO" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Modulos" EntityType="Self.Modulos" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OFICIAL_DETENIDO" EntityType="Self.OFICIAL_DETENIDO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PUSH_SUBSCRIPTION" EntityType="Self.PUSH_SUBSCRIPTION" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RESOLUCION_JUEZ" EntityType="Self.RESOLUCION_JUEZ" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SERVICIO_SOCIAL" EntityType="Self.SERVICIO_SOCIAL" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SYS_ERROR_LOG" EntityType="Self.SYS_ERROR_LOG" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Usuario" EntityType="Self.Usuario" Schema="dbo" store:Type="Tables" />
-          <AssociationSet Name="FK_DETENCION_UsuarioCrea" Association="Self.FK_DETENCION_UsuarioCrea">
-            <End Role="Usuario" EntitySet="Usuario" />
-            <End Role="Detencion" EntitySet="Detencion" />
+          <EntitySet Name="Usuario_Modulos" EntityType="Self.Usuario_Modulos" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="VEHICULO" EntityType="Self.VEHICULO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="VISITA_DETENIDO" EntityType="Self.VISITA_DETENIDO" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CAT_Calle" EntityType="Self.CAT_Calle" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [CAT_Calle].[IdCalle] AS [IdCalle], 
+    [CAT_Calle].[Calle] AS [Calle], 
+    [CAT_Calle].[IdFracc] AS [IdFracc], 
+    [CAT_Calle].[Latitud] AS [Latitud], 
+    [CAT_Calle].[Longitud] AS [Longitud]
+    FROM [dbo].[CAT_Calle] AS [CAT_Calle]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="CAT_CAUSA" EntityType="Self.CAT_CAUSA" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [CAT_CAUSA].[IDCAUSA] AS [IDCAUSA], 
+    [CAT_CAUSA].[CAUSA] AS [CAUSA]
+    FROM [dbo].[CAT_CAUSA] AS [CAT_CAUSA]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="CAT_CodigoPostal" EntityType="Self.CAT_CodigoPostal" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [CAT_CodigoPostal].[IdAsignacion] AS [IdAsignacion], 
+    [CAT_CodigoPostal].[CodigoPostal] AS [CodigoPostal], 
+    [CAT_CodigoPostal].[IdFracc] AS [IdFracc]
+    FROM [dbo].[CAT_CodigoPostal] AS [CAT_CodigoPostal]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="CAT_CORPORACION" EntityType="Self.CAT_CORPORACION" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [CAT_CORPORACION].[IDCORPORACION] AS [IDCORPORACION], 
+    [CAT_CORPORACION].[CORPORACION] AS [CORPORACION]
+    FROM [dbo].[CAT_CORPORACION] AS [CAT_CORPORACION]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="CAT_Fraccionamiento" EntityType="Self.CAT_Fraccionamiento" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [CAT_Fraccionamiento].[IdFracc] AS [IdFracc], 
+    [CAT_Fraccionamiento].[Colonia] AS [Colonia], 
+    [CAT_Fraccionamiento].[Municipio] AS [Municipio], 
+    [CAT_Fraccionamiento].[Latitud] AS [Latitud], 
+    [CAT_Fraccionamiento].[Longitud] AS [Longitud]
+    FROM [dbo].[CAT_Fraccionamiento] AS [CAT_Fraccionamiento]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="CAT_GRUPO" EntityType="Self.CAT_GRUPO" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [CAT_GRUPO].[IDGRUPO] AS [IDGRUPO], 
+    [CAT_GRUPO].[GRUPO] AS [GRUPO]
+    FROM [dbo].[CAT_GRUPO] AS [CAT_GRUPO]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="CAT_Municipio" EntityType="Self.CAT_Municipio" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [CAT_Municipio].[Muni] AS [Muni], 
+    [CAT_Municipio].[Nombre] AS [Nombre]
+    FROM [dbo].[CAT_Municipio] AS [CAT_Municipio]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="CAT_OFICIAL" EntityType="Self.CAT_OFICIAL" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [CAT_OFICIAL].[IDOFICIAL] AS [IDOFICIAL], 
+    [CAT_OFICIAL].[OFICIAL] AS [OFICIAL], 
+    [CAT_OFICIAL].[NoeMPLEADO] AS [NoeMPLEADO], 
+    [CAT_OFICIAL].[GRADO] AS [GRADO]
+    FROM [dbo].[CAT_OFICIAL] AS [CAT_OFICIAL]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="CAT_TURNO" EntityType="Self.CAT_TURNO" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [CAT_TURNO].[IDTURNO] AS [IDTURNO], 
+    [CAT_TURNO].[TURNO] AS [TURNO]
+    FROM [dbo].[CAT_TURNO] AS [CAT_TURNO]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="CAT_UNIDADES" EntityType="Self.CAT_UNIDADES" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [CAT_UNIDADES].[IDUNIDADES] AS [IDUNIDADES], 
+    [CAT_UNIDADES].[UNIDADES] AS [UNIDADES]
+    FROM [dbo].[CAT_UNIDADES] AS [CAT_UNIDADES]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="FERIA_2023" EntityType="Self.FERIA_2023" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [FERIA_2023].[Columna1] AS [Columna1], 
+    [FERIA_2023].[FOLIO] AS [FOLIO], 
+    [FERIA_2023].[FECHA] AS [FECHA], 
+    [FERIA_2023].[AÑO] AS [AÑO], 
+    [FERIA_2023].[MES] AS [MES], 
+    [FERIA_2023].[DIA DE LA SEMANA] AS [DIA DE LA SEMANA], 
+    [FERIA_2023].[HORA] AS [HORA], 
+    [FERIA_2023].[DOMICILIO DETENCION] AS [DOMICILIO DETENCION], 
+    [FERIA_2023].[COLONIA DETENCION] AS [COLONIA DETENCION], 
+    [FERIA_2023].[CORDENADA] AS [CORDENADA], 
+    [FERIA_2023].[DEPENDENCIA] AS [DEPENDENCIA], 
+    [FERIA_2023].[OFICIAL APREHENSOR] AS [OFICIAL APREHENSOR], 
+    [FERIA_2023].[MOTIVO] AS [MOTIVO], 
+    [FERIA_2023].[FUERO] AS [FUERO], 
+    [FERIA_2023].[NOMBRE COMPLETO] AS [NOMBRE COMPLETO], 
+    [FERIA_2023].[ALIAS] AS [ALIAS], 
+    [FERIA_2023].[EDAD] AS [EDAD], 
+    [FERIA_2023].[GENERO] AS [GENERO], 
+    [FERIA_2023].[DOMICILIO] AS [DOMICILIO], 
+    [FERIA_2023].[COLONIA] AS [COLONIA], 
+    [FERIA_2023].[ESTADO] AS [ESTADO], 
+    [FERIA_2023].[ORIGINARIO] AS [ORIGINARIO], 
+    [FERIA_2023].[OCUPACION] AS [OCUPACION], 
+    [FERIA_2023].[ASEGURAMIENTOS] AS [ASEGURAMIENTOS], 
+    [FERIA_2023].[ENVOLTORIOS] AS [ENVOLTORIOS], 
+    [FERIA_2023].[GRAMOS] AS [GRAMOS], 
+    [FERIA_2023].[ARMAS] AS [ARMAS], 
+    [FERIA_2023].[CARTUCHOS] AS [CARTUCHOS], 
+    [FERIA_2023].[VEHICULOS] AS [VEHICULOS], 
+    [FERIA_2023].[JUEZ CALIFICA] AS [JUEZ CALIFICA], 
+    [FERIA_2023].[OBSERVACION] AS [OBSERVACION], 
+    [FERIA_2023].[ID] AS [ID]
+    FROM [dbo].[FERIA_2023] AS [FERIA_2023]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="Feria2024" EntityType="Self.Feria2024" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [Feria2024].[FOLIO] AS [FOLIO], 
+    [Feria2024].[FECHA] AS [FECHA], 
+    [Feria2024].[ANO] AS [ANO], 
+    [Feria2024].[MES] AS [MES], 
+    [Feria2024].[DIA DE LA SEMANA] AS [DIA DE LA SEMANA], 
+    [Feria2024].[HORA] AS [HORA], 
+    [Feria2024].[TURNO] AS [TURNO], 
+    [Feria2024].[DOMICILIO DETENCION] AS [DOMICILIO DETENCION], 
+    [Feria2024].[COLONIA DETENCION] AS [COLONIA DETENCION], 
+    [Feria2024].[CORDENADA] AS [CORDENADA], 
+    [Feria2024].[X] AS [X], 
+    [Feria2024].[Y] AS [Y], 
+    [Feria2024].[SECTOR] AS [SECTOR], 
+    [Feria2024].[DESTACAMENTO] AS [DESTACAMENTO], 
+    [Feria2024].[GRUPO ESPECIAL] AS [GRUPO ESPECIAL], 
+    [Feria2024].[OFICIAL APREHENSOR] AS [OFICIAL APREHENSOR], 
+    [Feria2024].[MOTIVO] AS [MOTIVO], 
+    [Feria2024].[FUERO] AS [FUERO], 
+    [Feria2024].[CLAVE] AS [CLAVE], 
+    [Feria2024].[CATALOGO] AS [CATALOGO], 
+    [Feria2024].[NOMBRE COMPLETO] AS [NOMBRE COMPLETO], 
+    [Feria2024].[ALIAS] AS [ALIAS], 
+    [Feria2024].[EDAD] AS [EDAD], 
+    [Feria2024].[GENERO] AS [GENERO], 
+    [Feria2024].[DOMICILIO] AS [DOMICILIO], 
+    [Feria2024].[COLONIA] AS [COLONIA], 
+    [Feria2024].[X2] AS [X2], 
+    [Feria2024].[Y2] AS [Y2], 
+    [Feria2024].[OCUPACION] AS [OCUPACION], 
+    [Feria2024].[ASEGURAMIENTOS] AS [ASEGURAMIENTOS], 
+    [Feria2024].[ASEGURAMIENTOS 2] AS [ASEGURAMIENTOS 2], 
+    [Feria2024].[ASEGURAMIENTOS 3] AS [ASEGURAMIENTOS 3], 
+    [Feria2024].[ENVOLTORIOS] AS [ENVOLTORIOS], 
+    [Feria2024].[GRAMOS] AS [GRAMOS], 
+    [Feria2024].[ARMAS] AS [ARMAS], 
+    [Feria2024].[CARTUCHOS] AS [CARTUCHOS], 
+    [Feria2024].[CONDICION] AS [CONDICION], 
+    [Feria2024].[PARENTEZCO VIO FAM] AS [PARENTEZCO VIO FAM], 
+    [Feria2024].[GIRO ROB COM] AS [GIRO ROB COM], 
+    [Feria2024].[FALTA DELITO] AS [FALTA DELITO], 
+    [Feria2024].[JUEZ CALIFICA] AS [JUEZ CALIFICA], 
+    [Feria2024].[OBSERVACION] AS [OBSERVACION], 
+    [Feria2024].[MUNICIPIO] AS [MUNICIPIO], 
+    [Feria2024].[ID] AS [ID]
+    FROM [dbo].[Feria2024] AS [Feria2024]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK__BIEN_MOST__IDDET__339FAB6E" Association="Self.FK__BIEN_MOST__IDDET__339FAB6E">
+            <End Role="DETENIDO" EntitySet="DETENIDO" />
+            <End Role="BIEN_MOSTRENCO" EntitySet="BIEN_MOSTRENCO" />
           </AssociationSet>
-          <AssociationSet Name="FK_DETENCION_UsuarioTraslada" Association="Self.FK_DETENCION_UsuarioTraslada">
-            <End Role="Usuario" EntitySet="Usuario" />
-            <End Role="Detencion" EntitySet="Detencion" />
+          <AssociationSet Name="FK__BIEN_MOST__IDDET__3493CFA7" Association="Self.FK__BIEN_MOST__IDDET__3493CFA7">
+            <End Role="DETENCION" EntitySet="DETENCION" />
+            <End Role="BIEN_MOSTRENCO" EntitySet="BIEN_MOSTRENCO" />
           </AssociationSet>
-          <AssociationSet Name="FK_DETENIDO_DETENCION" Association="Self.FK_DETENIDO_DETENCION">
-            <End Role="Detencion" EntitySet="Detencion" />
-            <End Role="Detenido" EntitySet="Detenido" />
+          <AssociationSet Name="FK__EXPEDIENT__IDDET__25518C17" Association="Self.FK__EXPEDIENT__IDDET__25518C17">
+            <End Role="DETENIDO" EntitySet="DETENIDO" />
+            <End Role="EXPEDIENTE" EntitySet="EXPEDIENTE" />
           </AssociationSet>
-          <AssociationSet Name="FK_DETENIDO_Usuario" Association="Self.FK_DETENIDO_Usuario">
-            <End Role="Usuario" EntitySet="Usuario" />
-            <End Role="Detenido" EntitySet="Detenido" />
+          <AssociationSet Name="FK__EXPEDIENT__IDMED__2645B050" Association="Self.FK__EXPEDIENT__IDMED__2645B050">
+            <End Role="MEDICO" EntitySet="MEDICO" />
+            <End Role="EXPEDIENTE" EntitySet="EXPEDIENTE" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OFICIAL_D__IDAPR__29221CFB" Association="Self.FK__OFICIAL_D__IDAPR__29221CFB">
+            <End Role="APRESOR" EntitySet="APRESOR" />
+            <End Role="OFICIAL_DETENIDO" EntitySet="OFICIAL_DETENIDO" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OFICIAL_D__IDDET__2A164134" Association="Self.FK__OFICIAL_D__IDDET__2A164134">
+            <End Role="DETENIDO" EntitySet="DETENIDO" />
+            <End Role="OFICIAL_DETENIDO" EntitySet="OFICIAL_DETENIDO" />
+          </AssociationSet>
+          <AssociationSet Name="FK__RESOLUCIO__IdDet__51300E55" Association="Self.FK__RESOLUCIO__IdDet__51300E55">
+            <End Role="DETENCION" EntitySet="DETENCION" />
+            <End Role="RESOLUCION_JUEZ" EntitySet="RESOLUCION_JUEZ" />
+          </AssociationSet>
+          <AssociationSet Name="FK__RESOLUCIO__IdDet__5CA1C101" Association="Self.FK__RESOLUCIO__IdDet__5CA1C101">
+            <End Role="DETENCION" EntitySet="DETENCION" />
+            <End Role="RESOLUCION_JUEZ" EntitySet="RESOLUCION_JUEZ" />
+          </AssociationSet>
+          <AssociationSet Name="FK__SERVICIO___IDDET__30C33EC3" Association="Self.FK__SERVICIO___IDDET__30C33EC3">
+            <End Role="DETENIDO" EntitySet="DETENIDO" />
+            <End Role="SERVICIO_SOCIAL" EntitySet="SERVICIO_SOCIAL" />
+          </AssociationSet>
+          <AssociationSet Name="FK__VISITA_DE__IdDet__55F4C372" Association="Self.FK__VISITA_DE__IdDet__55F4C372">
+            <End Role="DETENIDO" EntitySet="DETENIDO" />
+            <End Role="VISITA_DETENIDO" EntitySet="VISITA_DETENIDO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FOTO_BIEN_BIEN" Association="Self.FK_FOTO_BIEN_BIEN">
+            <End Role="BIEN_MOSTRENCO" EntitySet="BIEN_MOSTRENCO" />
+            <End Role="FOTO_BIEN" EntitySet="FOTO_BIEN" />
           </AssociationSet>
         </EntityContainer>
       </Schema></edmx:StorageModels>
@@ -187,187 +1093,812 @@
     <edmx:ConceptualModels>
       <Schema Namespace="SICModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
         <EntityContainer Name="SICEntities" annotation:LazyLoadingEnabled="true">
-          <EntitySet Name="Detencion" EntityType="SICModel.Detencion" />
-          <EntitySet Name="Detenido" EntityType="SICModel.Detenido" />
+          <EntitySet Name="APRESOR" EntityType="SICModel.APRESOR" />
+          <EntitySet Name="BIEN_MOSTRENCO" EntityType="SICModel.BIEN_MOSTRENCO" />
+          <EntitySet Name="Biometricos_Activos" EntityType="SICModel.Biometricos_Activos" />
+          <EntitySet Name="Cat_Faltas" EntityType="SICModel.Cat_Faltas" />
+          <EntitySet Name="COINCIDENCIA" EntityType="SICModel.COINCIDENCIA" />
+          <EntitySet Name="DETENCION" EntityType="SICModel.DETENCION" />
+          <EntitySet Name="DETENIDO" EntityType="SICModel.DETENIDO" />
+          <EntitySet Name="DICTAMEN_MEDICO" EntityType="SICModel.DICTAMEN_MEDICO" />
+          <EntitySet Name="EXPEDIENTE" EntityType="SICModel.EXPEDIENTE" />
+          <EntitySet Name="FOTO" EntityType="SICModel.FOTO" />
+          <EntitySet Name="FOTO_BIEN" EntityType="SICModel.FOTO_BIEN" />
+          <EntitySet Name="Huella" EntityType="SICModel.Huella" />
+          <EntitySet Name="MEDICO" EntityType="SICModel.MEDICO" />
+          <EntitySet Name="MINISTERIO_PUBLICO" EntityType="SICModel.MINISTERIO_PUBLICO" />
           <EntitySet Name="Modulos" EntityType="SICModel.Modulos" />
-          <AssociationSet Name="FK_DETENIDO_DETENCION" Association="SICModel.FK_DETENIDO_DETENCION">
-            <End Role="Detencion" EntitySet="Detencion" />
-            <End Role="Detenido" EntitySet="Detenido" />
-          </AssociationSet>
+          <EntitySet Name="OFICIAL_DETENIDO" EntityType="SICModel.OFICIAL_DETENIDO" />
+          <EntitySet Name="PUSH_SUBSCRIPTION" EntityType="SICModel.PUSH_SUBSCRIPTION" />
+          <EntitySet Name="RESOLUCION_JUEZ" EntityType="SICModel.RESOLUCION_JUEZ" />
+          <EntitySet Name="SERVICIO_SOCIAL" EntityType="SICModel.SERVICIO_SOCIAL" />
+          <EntitySet Name="SYS_ERROR_LOG" EntityType="SICModel.SYS_ERROR_LOG" />
+          <EntitySet Name="sysdiagrams" EntityType="SICModel.sysdiagrams" />
           <EntitySet Name="Usuario" EntityType="SICModel.Usuario" />
-          <AssociationSet Name="FK_DETENCION_UsuarioCrea" Association="SICModel.FK_DETENCION_UsuarioCrea">
-            <End Role="Usuario" EntitySet="Usuario" />
-            <End Role="Detencion" EntitySet="Detencion" />
+          <EntitySet Name="Usuario_Modulos" EntityType="SICModel.Usuario_Modulos" />
+          <EntitySet Name="VEHICULO" EntityType="SICModel.VEHICULO" />
+          <EntitySet Name="VISITA_DETENIDO" EntityType="SICModel.VISITA_DETENIDO" />
+          <EntitySet Name="CAT_Calle" EntityType="SICModel.CAT_Calle" />
+          <EntitySet Name="CAT_CAUSA" EntityType="SICModel.CAT_CAUSA" />
+          <EntitySet Name="CAT_CodigoPostal" EntityType="SICModel.CAT_CodigoPostal" />
+          <EntitySet Name="CAT_CORPORACION" EntityType="SICModel.CAT_CORPORACION" />
+          <EntitySet Name="CAT_Fraccionamiento" EntityType="SICModel.CAT_Fraccionamiento" />
+          <EntitySet Name="CAT_GRUPO" EntityType="SICModel.CAT_GRUPO" />
+          <EntitySet Name="CAT_Municipio" EntityType="SICModel.CAT_Municipio" />
+          <EntitySet Name="CAT_OFICIAL" EntityType="SICModel.CAT_OFICIAL" />
+          <EntitySet Name="CAT_TURNO" EntityType="SICModel.CAT_TURNO" />
+          <EntitySet Name="CAT_UNIDADES" EntityType="SICModel.CAT_UNIDADES" />
+          <EntitySet Name="FERIA_2023" EntityType="SICModel.FERIA_2023" />
+          <EntitySet Name="Feria2024" EntityType="SICModel.Feria2024" />
+          <AssociationSet Name="FK__OFICIAL_D__IDAPR__29221CFB" Association="SICModel.FK__OFICIAL_D__IDAPR__29221CFB">
+            <End Role="APRESOR" EntitySet="APRESOR" />
+            <End Role="OFICIAL_DETENIDO" EntitySet="OFICIAL_DETENIDO" />
           </AssociationSet>
-          <AssociationSet Name="FK_DETENCION_UsuarioTraslada" Association="SICModel.FK_DETENCION_UsuarioTraslada">
-            <End Role="Usuario" EntitySet="Usuario" />
-            <End Role="Detencion" EntitySet="Detencion" />
+          <AssociationSet Name="FK__BIEN_MOST__IDDET__339FAB6E" Association="SICModel.FK__BIEN_MOST__IDDET__339FAB6E">
+            <End Role="DETENIDO" EntitySet="DETENIDO" />
+            <End Role="BIEN_MOSTRENCO" EntitySet="BIEN_MOSTRENCO" />
           </AssociationSet>
-          <AssociationSet Name="FK_DETENIDO_Usuario" Association="SICModel.FK_DETENIDO_Usuario">
-            <End Role="Usuario" EntitySet="Usuario" />
-            <End Role="Detenido" EntitySet="Detenido" />
+          <AssociationSet Name="FK__BIEN_MOST__IDDET__3493CFA7" Association="SICModel.FK__BIEN_MOST__IDDET__3493CFA7">
+            <End Role="DETENCION" EntitySet="DETENCION" />
+            <End Role="BIEN_MOSTRENCO" EntitySet="BIEN_MOSTRENCO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FOTO_BIEN_BIEN" Association="SICModel.FK_FOTO_BIEN_BIEN">
+            <End Role="BIEN_MOSTRENCO" EntitySet="BIEN_MOSTRENCO" />
+            <End Role="FOTO_BIEN" EntitySet="FOTO_BIEN" />
+          </AssociationSet>
+          <AssociationSet Name="FK__RESOLUCIO__IdDet__51300E55" Association="SICModel.FK__RESOLUCIO__IdDet__51300E55">
+            <End Role="DETENCION" EntitySet="DETENCION" />
+            <End Role="RESOLUCION_JUEZ" EntitySet="RESOLUCION_JUEZ" />
+          </AssociationSet>
+          <AssociationSet Name="FK__RESOLUCIO__IdDet__5CA1C101" Association="SICModel.FK__RESOLUCIO__IdDet__5CA1C101">
+            <End Role="DETENCION" EntitySet="DETENCION" />
+            <End Role="RESOLUCION_JUEZ" EntitySet="RESOLUCION_JUEZ" />
+          </AssociationSet>
+          <AssociationSet Name="FK__EXPEDIENT__IDDET__25518C17" Association="SICModel.FK__EXPEDIENT__IDDET__25518C17">
+            <End Role="DETENIDO" EntitySet="DETENIDO" />
+            <End Role="EXPEDIENTE" EntitySet="EXPEDIENTE" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OFICIAL_D__IDDET__2A164134" Association="SICModel.FK__OFICIAL_D__IDDET__2A164134">
+            <End Role="DETENIDO" EntitySet="DETENIDO" />
+            <End Role="OFICIAL_DETENIDO" EntitySet="OFICIAL_DETENIDO" />
+          </AssociationSet>
+          <AssociationSet Name="FK__SERVICIO___IDDET__30C33EC3" Association="SICModel.FK__SERVICIO___IDDET__30C33EC3">
+            <End Role="DETENIDO" EntitySet="DETENIDO" />
+            <End Role="SERVICIO_SOCIAL" EntitySet="SERVICIO_SOCIAL" />
+          </AssociationSet>
+          <AssociationSet Name="FK__VISITA_DE__IdDet__55F4C372" Association="SICModel.FK__VISITA_DE__IdDet__55F4C372">
+            <End Role="DETENIDO" EntitySet="DETENIDO" />
+            <End Role="VISITA_DETENIDO" EntitySet="VISITA_DETENIDO" />
+          </AssociationSet>
+          <AssociationSet Name="FK__EXPEDIENT__IDMED__2645B050" Association="SICModel.FK__EXPEDIENT__IDMED__2645B050">
+            <End Role="MEDICO" EntitySet="MEDICO" />
+            <End Role="EXPEDIENTE" EntitySet="EXPEDIENTE" />
           </AssociationSet>
         </EntityContainer>
-        <EntityType Name="Detencion">
+        <EntityType Name="APRESOR">
+          <Key>
+            <PropertyRef Name="IDAPRESOR" />
+          </Key>
+          <Property Name="IDAPRESOR" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IDDETENCION" Type="Int32" />
+          <Property Name="NOMBRE" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="NoEMPLEADO" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="GRADO" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="CORPORACIÓN" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="GRUPO" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="TURNO" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="UNIDAD" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="PRIMER_RESPONDIENTE" Type="Boolean" />
+          <Property Name="idusuario" Type="Int32" />
+          <Property Name="MUNICIPIO" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="OFICIAL_DETENIDO" Relationship="SICModel.FK__OFICIAL_D__IDAPR__29221CFB" FromRole="APRESOR" ToRole="OFICIAL_DETENIDO" />
+        </EntityType>
+        <EntityType Name="BIEN_MOSTRENCO">
+          <Key>
+            <PropertyRef Name="IDBIEN" />
+          </Key>
+          <Property Name="IDBIEN" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IDDETENIDO" Type="Int32" />
+          <Property Name="IDDETENCION" Type="Int32" />
+          <Property Name="ExpedienteNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FechaRegistro" Type="DateTime" Precision="3" />
+          <Property Name="HoraRegistro" Type="Time" Precision="7" />
+          <Property Name="Descripcion" Type="String" MaxLength="3000" FixedLength="false" Unicode="false" />
+          <Property Name="Origen" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Motivo" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="UsuarioRegistro" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="DETENIDO" Relationship="SICModel.FK__BIEN_MOST__IDDET__339FAB6E" FromRole="BIEN_MOSTRENCO" ToRole="DETENIDO" />
+          <NavigationProperty Name="DETENCION" Relationship="SICModel.FK__BIEN_MOST__IDDET__3493CFA7" FromRole="BIEN_MOSTRENCO" ToRole="DETENCION" />
+          <NavigationProperty Name="FOTO_BIEN" Relationship="SICModel.FK_FOTO_BIEN_BIEN" FromRole="BIEN_MOSTRENCO" ToRole="FOTO_BIEN" />
+        </EntityType>
+        <EntityType Name="Biometricos_Activos">
+          <Key>
+            <PropertyRef Name="IDBiometrico" />
+          </Key>
+          <Property Name="IDBiometrico" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FingerP_MAC" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="UserService" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Cat_Faltas">
+          <Key>
+            <PropertyRef Name="IdFueroComun" />
+          </Key>
+          <Property Name="IdFueroComun" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FueroComun" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="IdTipoFuero" Type="Int32" />
+          <Property Name="Municipio" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="COINCIDENCIA">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DetenidoId" Type="Int32" Nullable="false" />
+          <Property Name="DetenidoCoincidenciaId" Type="Int32" Nullable="false" />
+          <Property Name="TipoCoincidencia" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="FechaRegistro" Type="DateTime" Nullable="false" Precision="7" />
+        </EntityType>
+        <EntityType Name="DETENCION">
           <Key>
             <PropertyRef Name="IDDETENCION" />
           </Key>
           <Property Name="IDDETENCION" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="SERIE_MUNICIPIO" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="SERIE_MUNICIPIO" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
           <Property Name="CONSECUTIVO" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
           <Property Name="ANO" Type="String" MaxLength="4" FixedLength="false" Unicode="false" />
           <Property Name="FECHA_DETENCION" Type="DateTime" Precision="0" />
-          <Property Name="HORA_DETENCION" Type="String" MaxLength="8" FixedLength="false" Unicode="false" />
-          <Property Name="FUERO" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="HORA_DETENCION" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="FUERO" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
           <Property Name="NoDETENIDOS" Type="Int32" />
           <Property Name="CALLE" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="COLONIA" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="CP" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="CP" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="MUNICIPIO" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="HECHO" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="HECHO" Type="String" MaxLength="5000" FixedLength="false" Unicode="false" />
           <Property Name="CAUSA" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="OBSERVACIONES" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="OBSERVACIONES" Type="String" MaxLength="5000" FixedLength="false" Unicode="false" />
           <Property Name="VECHICULO" Type="Boolean" />
           <Property Name="NUMEXT" Type="Int32" />
-          <Property Name="NUMINT" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="NUMINT" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="Gramos" Type="Decimal" Precision="8" Scale="4" />
           <Property Name="Mes" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
           <Property Name="Dia" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Feria" Type="Boolean" />
           <Property Name="Latitud" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
           <Property Name="Longitud" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Aseguramientos" Type="String" MaxLength="3000" FixedLength="false" Unicode="false" />
+          <Property Name="Envoltorios" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Armas" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Cartuchos" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
           <Property Name="FueroDescripcion" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="idUsuarioCrea" Type="Int32" />
-          <Property Name="idUsuarioTraslada" Type="Int32" />
-          <NavigationProperty Name="Detenido" Relationship="SICModel.FK_DETENIDO_DETENCION" FromRole="Detencion" ToRole="Detenido" />
-          <NavigationProperty Name="Usuario" Relationship="SICModel.FK_DETENCION_UsuarioCrea" FromRole="Detencion" ToRole="Usuario" />
-          <NavigationProperty Name="Usuario1" Relationship="SICModel.FK_DETENCION_UsuarioTraslada" FromRole="Detencion" ToRole="Usuario" />
+          <Property Name="Cargadores" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="OficialTraslada" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="BIEN_MOSTRENCO" Relationship="SICModel.FK__BIEN_MOST__IDDET__3493CFA7" FromRole="DETENCION" ToRole="BIEN_MOSTRENCO" />
+          <NavigationProperty Name="RESOLUCION_JUEZ" Relationship="SICModel.FK__RESOLUCIO__IdDet__51300E55" FromRole="DETENCION" ToRole="RESOLUCION_JUEZ" />
+          <NavigationProperty Name="RESOLUCION_JUEZ1" Relationship="SICModel.FK__RESOLUCIO__IdDet__5CA1C101" FromRole="DETENCION" ToRole="RESOLUCION_JUEZ" />
         </EntityType>
-        <EntityType Name="Detenido">
+        <EntityType Name="DETENIDO">
           <Key>
             <PropertyRef Name="IDDETENIDO" />
           </Key>
           <Property Name="IDDETENIDO" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="IDDETENCION" Type="Int32" />
-          <Property Name="SERIE_MUNICIPIO" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
           <Property Name="NOMBRE" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="ALIAS" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="EDAD" Type="String" MaxLength="3" FixedLength="false" Unicode="false" />
           <Property Name="ORIGINARIO" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="SEXO" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="FECHA_NACIMIENTO" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SEXO" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="FECHA_NACIMIENTO" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
           <Property Name="CALLE" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="COLONIA" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="CP" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="CP" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="MUNICIPIO" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="NUMEXT" Type="Int32" />
-          <Property Name="NUMINT" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
-          <Property Name="Ap_Paterno" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Ap_Materno" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="NUMINT" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="Ap_Paterno" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="Ap_Materno" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
           <Property Name="Ocupacion" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="CaracteristicasDetenido" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="CaracteristicasDetenido" Type="String" MaxLength="3000" FixedLength="false" Unicode="false" />
           <Property Name="Estado" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="Folio" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Situacion" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Situacion" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="Telefono" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="Estatus" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="FechaRegistro" Type="DateTime" Precision="7" />
-          <Property Name="idusuario" Type="Int32" />
+          <Property Name="Estatus" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="FechaRegistro" Type="DateTime" Precision="3" />
+          <Property Name="UsuarioRegistro" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="RFC" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
           <Property Name="CURP" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
-          <Property Name="estadoOrigen" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="Nacionalidad" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="TipoDocumentoIdentificacion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="OtroDocumentoIdentificacion" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="TieneLesionesVisibles" Type="Boolean" />
-          <Property Name="CualesLesiones" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="EsGrupoVulnerable" Type="Boolean" />
-          <Property Name="CualGrupoVulnerable" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="EsGrupoDelictivo" Type="Boolean" />
-          <Property Name="CualGrupoDelictivo" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="TienePadecimiento" Type="Boolean" />
-          <Property Name="CualPadecimiento" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="FamiliarPrimerApellido" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="FamiliarSegundoApellido" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="FamiliarNombres" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <NavigationProperty Name="Detencion" Relationship="SICModel.FK_DETENIDO_DETENCION" FromRole="Detenido" ToRole="Detencion" />
-          <NavigationProperty Name="Usuario" Relationship="SICModel.FK_DETENIDO_Usuario" FromRole="Detenido" ToRole="Usuario" />
+          <NavigationProperty Name="BIEN_MOSTRENCO" Relationship="SICModel.FK__BIEN_MOST__IDDET__339FAB6E" FromRole="DETENIDO" ToRole="BIEN_MOSTRENCO" />
+          <NavigationProperty Name="EXPEDIENTE" Relationship="SICModel.FK__EXPEDIENT__IDDET__25518C17" FromRole="DETENIDO" ToRole="EXPEDIENTE" />
+          <NavigationProperty Name="OFICIAL_DETENIDO" Relationship="SICModel.FK__OFICIAL_D__IDDET__2A164134" FromRole="DETENIDO" ToRole="OFICIAL_DETENIDO" />
+          <NavigationProperty Name="SERVICIO_SOCIAL" Relationship="SICModel.FK__SERVICIO___IDDET__30C33EC3" FromRole="DETENIDO" ToRole="SERVICIO_SOCIAL" />
+          <NavigationProperty Name="VISITA_DETENIDO" Relationship="SICModel.FK__VISITA_DE__IdDet__55F4C372" FromRole="DETENIDO" ToRole="VISITA_DETENIDO" />
+        </EntityType>
+        <EntityType Name="DICTAMEN_MEDICO">
+          <Key>
+            <PropertyRef Name="IDDICTAMEN" />
+          </Key>
+          <Property Name="IDDICTAMEN" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IDDETENIDO" Type="Int32" />
+          <Property Name="IDDETENCION" Type="Int32" />
+          <Property Name="IDMEDICO" Type="Int32" />
+          <Property Name="SATO2" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Glucosa" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="TA" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="FC" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="TEMP" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Respiraciones" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Conciencia" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="AlientoAlcoholico" Type="Boolean" Nullable="false" />
+          <Property Name="IntoxicacionDrogas" Type="Boolean" Nullable="false" />
+          <Property Name="Agitacion" Type="Boolean" Nullable="false" />
+          <Property Name="Ansiedad" Type="Boolean" Nullable="false" />
+          <Property Name="Depresion" Type="Boolean" Nullable="false" />
+          <Property Name="IdeasSuicidas" Type="Boolean" Nullable="false" />
+          <Property Name="Enfermedades" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Tratamiento" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="ExploracionFisica" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Diagnostico" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Recomendaciones" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="FechaDictamen" Type="DateTime" Precision="3" />
+          <Property Name="TipoDictamen" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="EXPEDIENTE">
+          <Key>
+            <PropertyRef Name="IDEXPEDIENTE" />
+          </Key>
+          <Property Name="IDEXPEDIENTE" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IDDETENIDO" Type="Int32" />
+          <Property Name="IDMEDICO" Type="Int32" />
+          <Property Name="ExpedienteNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FolioSispem" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FechaCreacion" Type="DateTime" Precision="3" />
+          <Property Name="Tipo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="DETENIDO" Relationship="SICModel.FK__EXPEDIENT__IDDET__25518C17" FromRole="EXPEDIENTE" ToRole="DETENIDO" />
+          <NavigationProperty Name="MEDICO" Relationship="SICModel.FK__EXPEDIENT__IDMED__2645B050" FromRole="EXPEDIENTE" ToRole="MEDICO" />
+        </EntityType>
+        <EntityType Name="FOTO">
+          <Key>
+            <PropertyRef Name="IDFOTO" />
+          </Key>
+          <Property Name="IDFOTO" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IDDETENIDO" Type="Int32" />
+          <Property Name="FOTO1" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="FEHCA" Type="DateTime" Precision="0" />
+          <Property Name="TIPO" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="VECTOR_EMBEDDING" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="FOTO_BIEN">
+          <Key>
+            <PropertyRef Name="IDFOTO_BIEN" />
+          </Key>
+          <Property Name="IDFOTO_BIEN" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IDBIEN" Type="Int32" Nullable="false" />
+          <Property Name="RutaImagen" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="DescripcionFoto" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="FechaCaptura" Type="DateTime" Precision="3" />
+          <Property Name="IDDETENIDO" Type="Int32" />
+          <Property Name="UsuarioRegistro" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="BIEN_MOSTRENCO" Relationship="SICModel.FK_FOTO_BIEN_BIEN" FromRole="FOTO_BIEN" ToRole="BIEN_MOSTRENCO" />
+        </EntityType>
+        <EntityType Name="Huella">
+          <Key>
+            <PropertyRef Name="IdHuella" />
+          </Key>
+          <Property Name="IdHuella" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdDetenido" Type="Int32" />
+          <Property Name="Huellas" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="VECTOR_EMBEDDING" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="MEDICO">
+          <Key>
+            <PropertyRef Name="IDMEDICO" />
+          </Key>
+          <Property Name="IDMEDICO" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NOMBRE" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="REG_SSA" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CEDULA_PROFESIONAL" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="EXPEDIENTE" Relationship="SICModel.FK__EXPEDIENT__IDMED__2645B050" FromRole="MEDICO" ToRole="EXPEDIENTE" />
+        </EntityType>
+        <EntityType Name="MINISTERIO_PUBLICO">
+          <Key>
+            <PropertyRef Name="IDMINISTERIO_PUBLICO" />
+          </Key>
+          <Property Name="IDMINISTERIO_PUBLICO" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IDDETENCION" Type="Int32" />
+          <Property Name="RECIBEMP" Type="Boolean" />
+          <Property Name="CAUSA_NO_RECIBE" Type="String" MaxLength="5000" FixedLength="false" Unicode="false" />
+          <Property Name="FECHA_RECEPCION" Type="DateTime" Precision="0" />
+          <Property Name="HORA_RECEPCION" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="EVIDENCIA" Type="Boolean" />
+          <Property Name="IPH" Type="Boolean" />
+          <Property Name="AFECTADO" Type="Boolean" />
+          <Property Name="CI" Type="Boolean" />
+          <Property Name="NoCI" Type="String" MaxLength="35" FixedLength="false" Unicode="false" />
+          <Property Name="Juez" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="RND" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="Modulos">
           <Key>
             <PropertyRef Name="idModulo" />
           </Key>
           <Property Name="idModulo" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Modulo" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Modulo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
-        <Association Name="FK_DETENIDO_DETENCION">
-          <End Type="SICModel.Detencion" Role="Detencion" Multiplicity="0..1" />
-          <End Type="SICModel.Detenido" Role="Detenido" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Detencion">
-              <PropertyRef Name="IDDETENCION" />
-            </Principal>
-            <Dependent Role="Detenido">
-              <PropertyRef Name="IDDETENCION" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
+        <EntityType Name="OFICIAL_DETENIDO">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IDAPRESOR" Type="Int32" />
+          <Property Name="IDDETENIDO" Type="Int32" />
+          <Property Name="Folio" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Fecha" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="APRESOR" Relationship="SICModel.FK__OFICIAL_D__IDAPR__29221CFB" FromRole="OFICIAL_DETENIDO" ToRole="APRESOR" />
+          <NavigationProperty Name="DETENIDO" Relationship="SICModel.FK__OFICIAL_D__IDDET__2A164134" FromRole="OFICIAL_DETENIDO" ToRole="DETENIDO" />
+        </EntityType>
+        <EntityType Name="PUSH_SUBSCRIPTION">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Endpoint" Type="String" Nullable="false" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="P256DH" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Auth" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="UserId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="DateCreated" Type="DateTime" Nullable="false" Precision="7" />
+        </EntityType>
+        <EntityType Name="RESOLUCION_JUEZ">
+          <Key>
+            <PropertyRef Name="IdResolucionJuez" />
+          </Key>
+          <Property Name="IdResolucionJuez" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdDetencion" Type="Int32" Nullable="false" />
+          <Property Name="TieneTrabajoComunitario" Type="Boolean" Nullable="false" />
+          <Property Name="HorasTrabajoComunitario" Type="Int32" />
+          <Property Name="HorasArresto" Type="Int32" />
+          <Property Name="FechaInicioArresto" Type="DateTime" Precision="0" />
+          <Property Name="HoraInicioArresto" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="FechaTerminoArresto" Type="DateTime" Precision="0" />
+          <Property Name="HoraTerminoArresto" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="UnidadesMulta" Type="Int32" />
+          <Property Name="MontoMulta" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="FechaRegistro" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UsuarioRegistro" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="DETENCION" Relationship="SICModel.FK__RESOLUCIO__IdDet__51300E55" FromRole="RESOLUCION_JUEZ" ToRole="DETENCION" />
+          <NavigationProperty Name="DETENCION1" Relationship="SICModel.FK__RESOLUCIO__IdDet__5CA1C101" FromRole="RESOLUCION_JUEZ" ToRole="DETENCION" />
+        </EntityType>
+        <EntityType Name="SERVICIO_SOCIAL">
+          <Key>
+            <PropertyRef Name="ID_SERVICIO_SOCIAL" />
+          </Key>
+          <Property Name="ID_SERVICIO_SOCIAL" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IDDETENIDO" Type="Int32" />
+          <Property Name="ExpedienteNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FechaRegistro" Type="DateTime" Precision="7" />
+          <Property Name="Nombre" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="FechaNacimiento" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Edad" Type="String" MaxLength="3" FixedLength="false" Unicode="false" />
+          <Property Name="Nacionalidad" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="LugarNacimiento" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Domicilio" Type="String" MaxLength="300" FixedLength="false" Unicode="false" />
+          <Property Name="ColoniaFracc" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Municipio" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="EstadoCivil" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Ocupacion" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Escolaridad" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Telefono" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="EstructuraFamiliarJson" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="IngresoMensual" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DependientesEconomicos" Type="Int32" />
+          <Property Name="GastoAlimentacion" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="GastoEducacion" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="GastoTransporte" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="GastoAgua" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="GastoLuz" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="GastoGas" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="GastoSalud" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="GastoOtro" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="EgresoMensual" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TenenciaVivienda" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ServicioSalud" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="NivelSocioeconomico" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DiagnosticoSocialTexto" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="UsuarioRegistro" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="DETENIDO" Relationship="SICModel.FK__SERVICIO___IDDET__30C33EC3" FromRole="SERVICIO_SOCIAL" ToRole="DETENIDO" />
+        </EntityType>
+        <EntityType Name="SYS_ERROR_LOG">
+          <Key>
+            <PropertyRef Name="IdError" />
+          </Key>
+          <Property Name="IdError" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CorrelationId" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Operacion" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Modulo" Type="String" MaxLength="120" FixedLength="false" Unicode="true" />
+          <Property Name="Ruta" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="MetodoHttp" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Mensaje" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="MensajeInterno" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="StackTrace" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="RequestJson" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Usuario" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="IpCliente" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="FechaHora" Type="DateTime" Nullable="false" Precision="7" />
+          <Property Name="Severidad" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Revisado" Type="Boolean" Nullable="false" />
+          <Property Name="NotasRevision" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
         <EntityType Name="Usuario">
           <Key>
             <PropertyRef Name="idUsuario" />
           </Key>
           <Property Name="idUsuario" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Usuario1" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Contrasena" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="App" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Apm" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Nombre" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Grupo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Unidad" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Corporacion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Municipio" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Turno" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
-          <Property Name="Grado" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Rol" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Estatus" Type="Boolean" Nullable="false" />
+          <Property Name="Usuario1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Contrasena" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="App" Type="String" MaxLength="180" FixedLength="false" Unicode="false" />
+          <Property Name="Apm" Type="String" MaxLength="180" FixedLength="false" Unicode="false" />
+          <Property Name="Nombre" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Grupo" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="Unidad" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="Corporacion" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="Municipio" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="Turno" Type="String" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Name="Grado" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="Rol" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="Estatus" Type="Boolean" />
           <Property Name="Cedula" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="SSA" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="NoEmpleado" Type="Int32" />
-          <NavigationProperty Name="Detencion" Relationship="SICModel.FK_DETENCION_UsuarioCrea" FromRole="Usuario" ToRole="Detencion" />
-          <NavigationProperty Name="Detencion1" Relationship="SICModel.FK_DETENCION_UsuarioTraslada" FromRole="Usuario" ToRole="Detencion" />
-          <NavigationProperty Name="Detenido" Relationship="SICModel.FK_DETENIDO_Usuario" FromRole="Usuario" ToRole="Detenido" />
         </EntityType>
-        <Association Name="FK_DETENCION_UsuarioCrea">
-          <End Type="SICModel.Usuario" Role="Usuario" Multiplicity="0..1" />
-          <End Type="SICModel.Detencion" Role="Detencion" Multiplicity="*" />
+        <EntityType Name="Usuario_Modulos">
+          <Key>
+            <PropertyRef Name="idUsuarioModulo" />
+          </Key>
+          <Property Name="idUsuarioModulo" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="idUsuario" Type="Int32" />
+          <Property Name="idModulo" Type="Int32" />
+        </EntityType>
+        <EntityType Name="VEHICULO">
+          <Key>
+            <PropertyRef Name="IDVEHICULO" />
+          </Key>
+          <Property Name="IDVEHICULO" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IDDETENCION" Type="Int32" />
+          <Property Name="MARCA" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="SUBMARCA" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="MODELO" Type="Int32" />
+          <Property Name="SERIE" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="TIPO" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="CLASE" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Placa" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Color" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="VISITA_DETENIDO">
+          <Key>
+            <PropertyRef Name="IdVisita" />
+          </Key>
+          <Property Name="IdVisita" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdDetenido" Type="Int32" Nullable="false" />
+          <Property Name="NombreVisitante" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Parentesco" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FechaVisita" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="HoraInicio" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="HoraFin" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="Observaciones" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="FechaRegistro" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UsuarioRegistro" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="DETENIDO" Relationship="SICModel.FK__VISITA_DE__IdDet__55F4C372" FromRole="VISITA_DETENIDO" ToRole="DETENIDO" />
+        </EntityType>
+        <EntityType Name="CAT_Calle">
+          <Key>
+            <PropertyRef Name="IdCalle" />
+            <PropertyRef Name="Calle" />
+            <PropertyRef Name="IdFracc" />
+          </Key>
+          <Property Name="IdCalle" Type="Int64" Nullable="false" />
+          <Property Name="Calle" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="IdFracc" Type="Int64" Nullable="false" />
+          <Property Name="Latitud" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Longitud" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="CAT_CAUSA">
+          <Key>
+            <PropertyRef Name="IDCAUSA" />
+          </Key>
+          <Property Name="IDCAUSA" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CAUSA" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="CAT_CodigoPostal">
+          <Key>
+            <PropertyRef Name="IdAsignacion" />
+            <PropertyRef Name="IdFracc" />
+          </Key>
+          <Property Name="IdAsignacion" Type="Int64" Nullable="false" />
+          <Property Name="CodigoPostal" Type="Int32" />
+          <Property Name="IdFracc" Type="Int64" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CAT_CORPORACION">
+          <Key>
+            <PropertyRef Name="IDCORPORACION" />
+          </Key>
+          <Property Name="IDCORPORACION" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CORPORACION" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="CAT_Fraccionamiento">
+          <Key>
+            <PropertyRef Name="IdFracc" />
+            <PropertyRef Name="Colonia" />
+            <PropertyRef Name="Municipio" />
+          </Key>
+          <Property Name="IdFracc" Type="Int64" Nullable="false" />
+          <Property Name="Colonia" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Municipio" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Latitud" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Longitud" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="CAT_GRUPO">
+          <Key>
+            <PropertyRef Name="IDGRUPO" />
+          </Key>
+          <Property Name="IDGRUPO" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRUPO" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="CAT_Municipio">
+          <Key>
+            <PropertyRef Name="Muni" />
+          </Key>
+          <Property Name="Muni" Type="Int64" Nullable="false" />
+          <Property Name="Nombre" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="CAT_OFICIAL">
+          <Key>
+            <PropertyRef Name="IDOFICIAL" />
+          </Key>
+          <Property Name="IDOFICIAL" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OFICIAL" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="NoeMPLEADO" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="GRADO" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="CAT_TURNO">
+          <Key>
+            <PropertyRef Name="IDTURNO" />
+          </Key>
+          <Property Name="IDTURNO" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TURNO" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="CAT_UNIDADES">
+          <Key>
+            <PropertyRef Name="IDUNIDADES" />
+          </Key>
+          <Property Name="IDUNIDADES" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UNIDADES" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="FERIA_2023">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="Columna1" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="FOLIO" Type="Double" />
+          <Property Name="FECHA" Type="DateTime" Precision="3" />
+          <Property Name="AÑO" Type="Double" />
+          <Property Name="MES" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="DIA_DE_LA_SEMANA" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="HORA" Type="DateTime" Precision="3" />
+          <Property Name="DOMICILIO_DETENCION" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="COLONIA_DETENCION" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="CORDENADA" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="DEPENDENCIA" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="OFICIAL_APREHENSOR" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="MOTIVO" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="FUERO" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="NOMBRE_COMPLETO" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="ALIAS" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="EDAD" Type="Double" />
+          <Property Name="GENERO" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="DOMICILIO" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="COLONIA" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="ESTADO" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="ORIGINARIO" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="OCUPACION" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="ASEGURAMIENTOS" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="ENVOLTORIOS" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="GRAMOS" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="ARMAS" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="CARTUCHOS" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="VEHICULOS" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="JUEZ_CALIFICA" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="OBSERVACION" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+        </EntityType>
+        <EntityType Name="Feria2024">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="FOLIO" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="FECHA" Type="DateTime" Precision="3" />
+          <Property Name="ANO" Type="Double" />
+          <Property Name="MES" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="DIA_DE_LA_SEMANA" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="HORA" Type="DateTime" Precision="3" />
+          <Property Name="TURNO" Type="Double" />
+          <Property Name="DOMICILIO_DETENCION" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="COLONIA_DETENCION" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="CORDENADA" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="X" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Y" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="SECTOR" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="DESTACAMENTO" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="GRUPO_ESPECIAL" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="OFICIAL_APREHENSOR" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="MOTIVO" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="FUERO" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="CLAVE" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="CATALOGO" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="NOMBRE_COMPLETO" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="ALIAS" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="EDAD" Type="Double" />
+          <Property Name="GENERO" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="DOMICILIO" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="COLONIA" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="X2" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Y2" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="OCUPACION" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="ASEGURAMIENTOS" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="ASEGURAMIENTOS_2" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="ASEGURAMIENTOS_3" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="ENVOLTORIOS" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="GRAMOS" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="ARMAS" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="CARTUCHOS" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="CONDICION" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="PARENTEZCO_VIO_FAM" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="GIRO_ROB_COM" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="FALTA_DELITO" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="JUEZ_CALIFICA" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="OBSERVACION" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="MUNICIPIO" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+        </EntityType>
+        <Association Name="FK__OFICIAL_D__IDAPR__29221CFB">
+          <End Type="SICModel.APRESOR" Role="APRESOR" Multiplicity="0..1" />
+          <End Type="SICModel.OFICIAL_DETENIDO" Role="OFICIAL_DETENIDO" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="Usuario">
-              <PropertyRef Name="idUsuario" />
+            <Principal Role="APRESOR">
+              <PropertyRef Name="IDAPRESOR" />
             </Principal>
-            <Dependent Role="Detencion">
-              <PropertyRef Name="idUsuarioCrea" />
+            <Dependent Role="OFICIAL_DETENIDO">
+              <PropertyRef Name="IDAPRESOR" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_DETENCION_UsuarioTraslada">
-          <End Type="SICModel.Usuario" Role="Usuario" Multiplicity="0..1" />
-          <End Type="SICModel.Detencion" Role="Detencion" Multiplicity="*" />
+        <Association Name="FK__BIEN_MOST__IDDET__339FAB6E">
+          <End Type="SICModel.DETENIDO" Role="DETENIDO" Multiplicity="0..1" />
+          <End Type="SICModel.BIEN_MOSTRENCO" Role="BIEN_MOSTRENCO" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="Usuario">
-              <PropertyRef Name="idUsuario" />
+            <Principal Role="DETENIDO">
+              <PropertyRef Name="IDDETENIDO" />
             </Principal>
-            <Dependent Role="Detencion">
-              <PropertyRef Name="idUsuarioTraslada" />
+            <Dependent Role="BIEN_MOSTRENCO">
+              <PropertyRef Name="IDDETENIDO" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_DETENIDO_Usuario">
-          <End Type="SICModel.Usuario" Role="Usuario" Multiplicity="0..1" />
-          <End Type="SICModel.Detenido" Role="Detenido" Multiplicity="*" />
+        <Association Name="FK__BIEN_MOST__IDDET__3493CFA7">
+          <End Type="SICModel.DETENCION" Role="DETENCION" Multiplicity="0..1" />
+          <End Type="SICModel.BIEN_MOSTRENCO" Role="BIEN_MOSTRENCO" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="Usuario">
-              <PropertyRef Name="idUsuario" />
+            <Principal Role="DETENCION">
+              <PropertyRef Name="IDDETENCION" />
             </Principal>
-            <Dependent Role="Detenido">
-              <PropertyRef Name="idusuario" />
+            <Dependent Role="BIEN_MOSTRENCO">
+              <PropertyRef Name="IDDETENCION" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FOTO_BIEN_BIEN">
+          <End Type="SICModel.BIEN_MOSTRENCO" Role="BIEN_MOSTRENCO" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="SICModel.FOTO_BIEN" Role="FOTO_BIEN" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BIEN_MOSTRENCO">
+              <PropertyRef Name="IDBIEN" />
+            </Principal>
+            <Dependent Role="FOTO_BIEN">
+              <PropertyRef Name="IDBIEN" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__RESOLUCIO__IdDet__51300E55">
+          <End Type="SICModel.DETENCION" Role="DETENCION" Multiplicity="1" />
+          <End Type="SICModel.RESOLUCION_JUEZ" Role="RESOLUCION_JUEZ" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DETENCION">
+              <PropertyRef Name="IDDETENCION" />
+            </Principal>
+            <Dependent Role="RESOLUCION_JUEZ">
+              <PropertyRef Name="IdDetencion" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__RESOLUCIO__IdDet__5CA1C101">
+          <End Type="SICModel.DETENCION" Role="DETENCION" Multiplicity="1" />
+          <End Type="SICModel.RESOLUCION_JUEZ" Role="RESOLUCION_JUEZ" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DETENCION">
+              <PropertyRef Name="IDDETENCION" />
+            </Principal>
+            <Dependent Role="RESOLUCION_JUEZ">
+              <PropertyRef Name="IdDetencion" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__EXPEDIENT__IDDET__25518C17">
+          <End Type="SICModel.DETENIDO" Role="DETENIDO" Multiplicity="0..1" />
+          <End Type="SICModel.EXPEDIENTE" Role="EXPEDIENTE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DETENIDO">
+              <PropertyRef Name="IDDETENIDO" />
+            </Principal>
+            <Dependent Role="EXPEDIENTE">
+              <PropertyRef Name="IDDETENIDO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OFICIAL_D__IDDET__2A164134">
+          <End Type="SICModel.DETENIDO" Role="DETENIDO" Multiplicity="0..1" />
+          <End Type="SICModel.OFICIAL_DETENIDO" Role="OFICIAL_DETENIDO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DETENIDO">
+              <PropertyRef Name="IDDETENIDO" />
+            </Principal>
+            <Dependent Role="OFICIAL_DETENIDO">
+              <PropertyRef Name="IDDETENIDO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__SERVICIO___IDDET__30C33EC3">
+          <End Type="SICModel.DETENIDO" Role="DETENIDO" Multiplicity="0..1" />
+          <End Type="SICModel.SERVICIO_SOCIAL" Role="SERVICIO_SOCIAL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DETENIDO">
+              <PropertyRef Name="IDDETENIDO" />
+            </Principal>
+            <Dependent Role="SERVICIO_SOCIAL">
+              <PropertyRef Name="IDDETENIDO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__VISITA_DE__IdDet__55F4C372">
+          <End Type="SICModel.DETENIDO" Role="DETENIDO" Multiplicity="1" />
+          <End Type="SICModel.VISITA_DETENIDO" Role="VISITA_DETENIDO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DETENIDO">
+              <PropertyRef Name="IDDETENIDO" />
+            </Principal>
+            <Dependent Role="VISITA_DETENIDO">
+              <PropertyRef Name="IdDetenido" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__EXPEDIENT__IDMED__2645B050">
+          <End Type="SICModel.MEDICO" Role="MEDICO" Multiplicity="0..1" />
+          <End Type="SICModel.EXPEDIENTE" Role="EXPEDIENTE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MEDICO">
+              <PropertyRef Name="IDMEDICO" />
+            </Principal>
+            <Dependent Role="EXPEDIENTE">
+              <PropertyRef Name="IDMEDICO" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -377,16 +1908,86 @@
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
         <EntityContainerMapping StorageEntityContainer="SICModelStoreContainer" CdmEntityContainer="SICEntities">
-          <EntitySetMapping Name="Detencion">
-            <EntityTypeMapping TypeName="SICModel.Detencion">
-              <MappingFragment StoreEntitySet="Detencion">
-                <ScalarProperty Name="idUsuarioTraslada" ColumnName="idUsuarioTraslada" />
-                <ScalarProperty Name="idUsuarioCrea" ColumnName="idUsuarioCrea" />
+          <EntitySetMapping Name="APRESOR">
+            <EntityTypeMapping TypeName="SICModel.APRESOR">
+              <MappingFragment StoreEntitySet="APRESOR">
+                <ScalarProperty Name="MUNICIPIO" ColumnName="MUNICIPIO" />
+                <ScalarProperty Name="idusuario" ColumnName="idusuario" />
+                <ScalarProperty Name="PRIMER_RESPONDIENTE" ColumnName="PRIMER_RESPONDIENTE" />
+                <ScalarProperty Name="UNIDAD" ColumnName="UNIDAD" />
+                <ScalarProperty Name="TURNO" ColumnName="TURNO" />
+                <ScalarProperty Name="GRUPO" ColumnName="GRUPO" />
+                <ScalarProperty Name="CORPORACIÓN" ColumnName="CORPORACIÓN" />
+                <ScalarProperty Name="GRADO" ColumnName="GRADO" />
+                <ScalarProperty Name="NoEMPLEADO" ColumnName="NoEMPLEADO" />
+                <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+                <ScalarProperty Name="IDDETENCION" ColumnName="IDDETENCION" />
+                <ScalarProperty Name="IDAPRESOR" ColumnName="IDAPRESOR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BIEN_MOSTRENCO">
+            <EntityTypeMapping TypeName="SICModel.BIEN_MOSTRENCO">
+              <MappingFragment StoreEntitySet="BIEN_MOSTRENCO">
+                <ScalarProperty Name="UsuarioRegistro" ColumnName="UsuarioRegistro" />
+                <ScalarProperty Name="Motivo" ColumnName="Motivo" />
+                <ScalarProperty Name="Origen" ColumnName="Origen" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="HoraRegistro" ColumnName="HoraRegistro" />
+                <ScalarProperty Name="FechaRegistro" ColumnName="FechaRegistro" />
+                <ScalarProperty Name="ExpedienteNo" ColumnName="ExpedienteNo" />
+                <ScalarProperty Name="IDDETENCION" ColumnName="IDDETENCION" />
+                <ScalarProperty Name="IDDETENIDO" ColumnName="IDDETENIDO" />
+                <ScalarProperty Name="IDBIEN" ColumnName="IDBIEN" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Biometricos_Activos">
+            <EntityTypeMapping TypeName="SICModel.Biometricos_Activos">
+              <MappingFragment StoreEntitySet="Biometricos_Activos">
+                <ScalarProperty Name="UserService" ColumnName="UserService" />
+                <ScalarProperty Name="FingerP_MAC" ColumnName="FingerP_MAC" />
+                <ScalarProperty Name="IDBiometrico" ColumnName="IDBiometrico" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Cat_Faltas">
+            <EntityTypeMapping TypeName="SICModel.Cat_Faltas">
+              <MappingFragment StoreEntitySet="Cat_Faltas">
+                <ScalarProperty Name="Municipio" ColumnName="Municipio" />
+                <ScalarProperty Name="IdTipoFuero" ColumnName="IdTipoFuero" />
+                <ScalarProperty Name="FueroComun" ColumnName="FueroComun" />
+                <ScalarProperty Name="IdFueroComun" ColumnName="IdFueroComun" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="COINCIDENCIA">
+            <EntityTypeMapping TypeName="SICModel.COINCIDENCIA">
+              <MappingFragment StoreEntitySet="COINCIDENCIA">
+                <ScalarProperty Name="FechaRegistro" ColumnName="FechaRegistro" />
+                <ScalarProperty Name="TipoCoincidencia" ColumnName="TipoCoincidencia" />
+                <ScalarProperty Name="DetenidoCoincidenciaId" ColumnName="DetenidoCoincidenciaId" />
+                <ScalarProperty Name="DetenidoId" ColumnName="DetenidoId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DETENCION">
+            <EntityTypeMapping TypeName="SICModel.DETENCION">
+              <MappingFragment StoreEntitySet="DETENCION">
+                <ScalarProperty Name="OficialTraslada" ColumnName="OficialTraslada" />
+                <ScalarProperty Name="Cargadores" ColumnName="Cargadores" />
                 <ScalarProperty Name="FueroDescripcion" ColumnName="FueroDescripcion" />
+                <ScalarProperty Name="Cartuchos" ColumnName="Cartuchos" />
+                <ScalarProperty Name="Armas" ColumnName="Armas" />
+                <ScalarProperty Name="Envoltorios" ColumnName="Envoltorios" />
+                <ScalarProperty Name="Aseguramientos" ColumnName="Aseguramientos" />
                 <ScalarProperty Name="Longitud" ColumnName="Longitud" />
                 <ScalarProperty Name="Latitud" ColumnName="Latitud" />
+                <ScalarProperty Name="Feria" ColumnName="Feria" />
                 <ScalarProperty Name="Dia" ColumnName="Dia" />
                 <ScalarProperty Name="Mes" ColumnName="Mes" />
+                <ScalarProperty Name="Gramos" ColumnName="Gramos" />
                 <ScalarProperty Name="NUMINT" ColumnName="NUMINT" />
                 <ScalarProperty Name="NUMEXT" ColumnName="NUMEXT" />
                 <ScalarProperty Name="VECHICULO" ColumnName="VECHICULO" />
@@ -408,27 +2009,12 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="Detenido">
-            <EntityTypeMapping TypeName="SICModel.Detenido">
-              <MappingFragment StoreEntitySet="Detenido">
-                <ScalarProperty Name="FamiliarNombres" ColumnName="FamiliarNombres" />
-                <ScalarProperty Name="FamiliarSegundoApellido" ColumnName="FamiliarSegundoApellido" />
-                <ScalarProperty Name="FamiliarPrimerApellido" ColumnName="FamiliarPrimerApellido" />
-                <ScalarProperty Name="CualPadecimiento" ColumnName="CualPadecimiento" />
-                <ScalarProperty Name="TienePadecimiento" ColumnName="TienePadecimiento" />
-                <ScalarProperty Name="CualGrupoDelictivo" ColumnName="CualGrupoDelictivo" />
-                <ScalarProperty Name="EsGrupoDelictivo" ColumnName="EsGrupoDelictivo" />
-                <ScalarProperty Name="CualGrupoVulnerable" ColumnName="CualGrupoVulnerable" />
-                <ScalarProperty Name="EsGrupoVulnerable" ColumnName="EsGrupoVulnerable" />
-                <ScalarProperty Name="CualesLesiones" ColumnName="CualesLesiones" />
-                <ScalarProperty Name="TieneLesionesVisibles" ColumnName="TieneLesionesVisibles" />
-                <ScalarProperty Name="OtroDocumentoIdentificacion" ColumnName="OtroDocumentoIdentificacion" />
-                <ScalarProperty Name="TipoDocumentoIdentificacion" ColumnName="TipoDocumentoIdentificacion" />
-                <ScalarProperty Name="Nacionalidad" ColumnName="Nacionalidad" />
-                <ScalarProperty Name="estadoOrigen" ColumnName="estadoOrigen" />
+          <EntitySetMapping Name="DETENIDO">
+            <EntityTypeMapping TypeName="SICModel.DETENIDO">
+              <MappingFragment StoreEntitySet="DETENIDO">
                 <ScalarProperty Name="CURP" ColumnName="CURP" />
                 <ScalarProperty Name="RFC" ColumnName="RFC" />
-                <ScalarProperty Name="idusuario" ColumnName="idusuario" />
+                <ScalarProperty Name="UsuarioRegistro" ColumnName="UsuarioRegistro" />
                 <ScalarProperty Name="FechaRegistro" ColumnName="FechaRegistro" />
                 <ScalarProperty Name="Estatus" ColumnName="Estatus" />
                 <ScalarProperty Name="Telefono" ColumnName="Telefono" />
@@ -451,9 +2037,115 @@
                 <ScalarProperty Name="EDAD" ColumnName="EDAD" />
                 <ScalarProperty Name="ALIAS" ColumnName="ALIAS" />
                 <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
-                <ScalarProperty Name="SERIE_MUNICIPIO" ColumnName="SERIE_MUNICIPIO" />
                 <ScalarProperty Name="IDDETENCION" ColumnName="IDDETENCION" />
                 <ScalarProperty Name="IDDETENIDO" ColumnName="IDDETENIDO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DICTAMEN_MEDICO">
+            <EntityTypeMapping TypeName="SICModel.DICTAMEN_MEDICO">
+              <MappingFragment StoreEntitySet="DICTAMEN_MEDICO">
+                <ScalarProperty Name="TipoDictamen" ColumnName="TipoDictamen" />
+                <ScalarProperty Name="FechaDictamen" ColumnName="FechaDictamen" />
+                <ScalarProperty Name="Recomendaciones" ColumnName="Recomendaciones" />
+                <ScalarProperty Name="Diagnostico" ColumnName="Diagnostico" />
+                <ScalarProperty Name="ExploracionFisica" ColumnName="ExploracionFisica" />
+                <ScalarProperty Name="Tratamiento" ColumnName="Tratamiento" />
+                <ScalarProperty Name="Enfermedades" ColumnName="Enfermedades" />
+                <ScalarProperty Name="IdeasSuicidas" ColumnName="IdeasSuicidas" />
+                <ScalarProperty Name="Depresion" ColumnName="Depresion" />
+                <ScalarProperty Name="Ansiedad" ColumnName="Ansiedad" />
+                <ScalarProperty Name="Agitacion" ColumnName="Agitacion" />
+                <ScalarProperty Name="IntoxicacionDrogas" ColumnName="IntoxicacionDrogas" />
+                <ScalarProperty Name="AlientoAlcoholico" ColumnName="AlientoAlcoholico" />
+                <ScalarProperty Name="Conciencia" ColumnName="Conciencia" />
+                <ScalarProperty Name="Respiraciones" ColumnName="Respiraciones" />
+                <ScalarProperty Name="TEMP" ColumnName="TEMP" />
+                <ScalarProperty Name="FC" ColumnName="FC" />
+                <ScalarProperty Name="TA" ColumnName="TA" />
+                <ScalarProperty Name="Glucosa" ColumnName="Glucosa" />
+                <ScalarProperty Name="SATO2" ColumnName="SATO2" />
+                <ScalarProperty Name="IDMEDICO" ColumnName="IDMEDICO" />
+                <ScalarProperty Name="IDDETENCION" ColumnName="IDDETENCION" />
+                <ScalarProperty Name="IDDETENIDO" ColumnName="IDDETENIDO" />
+                <ScalarProperty Name="IDDICTAMEN" ColumnName="IDDICTAMEN" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EXPEDIENTE">
+            <EntityTypeMapping TypeName="SICModel.EXPEDIENTE">
+              <MappingFragment StoreEntitySet="EXPEDIENTE">
+                <ScalarProperty Name="Tipo" ColumnName="Tipo" />
+                <ScalarProperty Name="FechaCreacion" ColumnName="FechaCreacion" />
+                <ScalarProperty Name="FolioSispem" ColumnName="FolioSispem" />
+                <ScalarProperty Name="ExpedienteNo" ColumnName="ExpedienteNo" />
+                <ScalarProperty Name="IDMEDICO" ColumnName="IDMEDICO" />
+                <ScalarProperty Name="IDDETENIDO" ColumnName="IDDETENIDO" />
+                <ScalarProperty Name="IDEXPEDIENTE" ColumnName="IDEXPEDIENTE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FOTO">
+            <EntityTypeMapping TypeName="SICModel.FOTO">
+              <MappingFragment StoreEntitySet="FOTO">
+                <ScalarProperty Name="VECTOR_EMBEDDING" ColumnName="VECTOR_EMBEDDING" />
+                <ScalarProperty Name="TIPO" ColumnName="TIPO" />
+                <ScalarProperty Name="FEHCA" ColumnName="FEHCA" />
+                <ScalarProperty Name="FOTO1" ColumnName="FOTO" />
+                <ScalarProperty Name="IDDETENIDO" ColumnName="IDDETENIDO" />
+                <ScalarProperty Name="IDFOTO" ColumnName="IDFOTO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FOTO_BIEN">
+            <EntityTypeMapping TypeName="SICModel.FOTO_BIEN">
+              <MappingFragment StoreEntitySet="FOTO_BIEN">
+                <ScalarProperty Name="UsuarioRegistro" ColumnName="UsuarioRegistro" />
+                <ScalarProperty Name="IDDETENIDO" ColumnName="IDDETENIDO" />
+                <ScalarProperty Name="FechaCaptura" ColumnName="FechaCaptura" />
+                <ScalarProperty Name="DescripcionFoto" ColumnName="DescripcionFoto" />
+                <ScalarProperty Name="RutaImagen" ColumnName="RutaImagen" />
+                <ScalarProperty Name="IDBIEN" ColumnName="IDBIEN" />
+                <ScalarProperty Name="IDFOTO_BIEN" ColumnName="IDFOTO_BIEN" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Huella">
+            <EntityTypeMapping TypeName="SICModel.Huella">
+              <MappingFragment StoreEntitySet="Huella">
+                <ScalarProperty Name="VECTOR_EMBEDDING" ColumnName="VECTOR_EMBEDDING" />
+                <ScalarProperty Name="Huellas" ColumnName="Huellas" />
+                <ScalarProperty Name="IdDetenido" ColumnName="IdDetenido" />
+                <ScalarProperty Name="IdHuella" ColumnName="IdHuella" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MEDICO">
+            <EntityTypeMapping TypeName="SICModel.MEDICO">
+              <MappingFragment StoreEntitySet="MEDICO">
+                <ScalarProperty Name="CEDULA_PROFESIONAL" ColumnName="CEDULA_PROFESIONAL" />
+                <ScalarProperty Name="REG_SSA" ColumnName="REG_SSA" />
+                <ScalarProperty Name="NOMBRE" ColumnName="NOMBRE" />
+                <ScalarProperty Name="IDMEDICO" ColumnName="IDMEDICO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MINISTERIO_PUBLICO">
+            <EntityTypeMapping TypeName="SICModel.MINISTERIO_PUBLICO">
+              <MappingFragment StoreEntitySet="MINISTERIO_PUBLICO">
+                <ScalarProperty Name="RND" ColumnName="RND" />
+                <ScalarProperty Name="Juez" ColumnName="Juez" />
+                <ScalarProperty Name="NoCI" ColumnName="NoCI" />
+                <ScalarProperty Name="CI" ColumnName="CI" />
+                <ScalarProperty Name="AFECTADO" ColumnName="AFECTADO" />
+                <ScalarProperty Name="IPH" ColumnName="IPH" />
+                <ScalarProperty Name="EVIDENCIA" ColumnName="EVIDENCIA" />
+                <ScalarProperty Name="HORA_RECEPCION" ColumnName="HORA_RECEPCION" />
+                <ScalarProperty Name="FECHA_RECEPCION" ColumnName="FECHA_RECEPCION" />
+                <ScalarProperty Name="CAUSA_NO_RECIBE" ColumnName="CAUSA_NO_RECIBE" />
+                <ScalarProperty Name="RECIBEMP" ColumnName="RECIBEMP" />
+                <ScalarProperty Name="IDDETENCION" ColumnName="IDDETENCION" />
+                <ScalarProperty Name="IDMINISTERIO_PUBLICO" ColumnName="IDMINISTERIO_PUBLICO" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -465,10 +2157,123 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="OFICIAL_DETENIDO">
+            <EntityTypeMapping TypeName="SICModel.OFICIAL_DETENIDO">
+              <MappingFragment StoreEntitySet="OFICIAL_DETENIDO">
+                <ScalarProperty Name="Fecha" ColumnName="Fecha" />
+                <ScalarProperty Name="Folio" ColumnName="Folio" />
+                <ScalarProperty Name="IDDETENIDO" ColumnName="IDDETENIDO" />
+                <ScalarProperty Name="IDAPRESOR" ColumnName="IDAPRESOR" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PUSH_SUBSCRIPTION">
+            <EntityTypeMapping TypeName="SICModel.PUSH_SUBSCRIPTION">
+              <MappingFragment StoreEntitySet="PUSH_SUBSCRIPTION">
+                <ScalarProperty Name="DateCreated" ColumnName="DateCreated" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="Auth" ColumnName="Auth" />
+                <ScalarProperty Name="P256DH" ColumnName="P256DH" />
+                <ScalarProperty Name="Endpoint" ColumnName="Endpoint" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RESOLUCION_JUEZ">
+            <EntityTypeMapping TypeName="SICModel.RESOLUCION_JUEZ">
+              <MappingFragment StoreEntitySet="RESOLUCION_JUEZ">
+                <ScalarProperty Name="UsuarioRegistro" ColumnName="UsuarioRegistro" />
+                <ScalarProperty Name="FechaRegistro" ColumnName="FechaRegistro" />
+                <ScalarProperty Name="MontoMulta" ColumnName="MontoMulta" />
+                <ScalarProperty Name="UnidadesMulta" ColumnName="UnidadesMulta" />
+                <ScalarProperty Name="HoraTerminoArresto" ColumnName="HoraTerminoArresto" />
+                <ScalarProperty Name="FechaTerminoArresto" ColumnName="FechaTerminoArresto" />
+                <ScalarProperty Name="HoraInicioArresto" ColumnName="HoraInicioArresto" />
+                <ScalarProperty Name="FechaInicioArresto" ColumnName="FechaInicioArresto" />
+                <ScalarProperty Name="HorasArresto" ColumnName="HorasArresto" />
+                <ScalarProperty Name="HorasTrabajoComunitario" ColumnName="HorasTrabajoComunitario" />
+                <ScalarProperty Name="TieneTrabajoComunitario" ColumnName="TieneTrabajoComunitario" />
+                <ScalarProperty Name="IdDetencion" ColumnName="IdDetencion" />
+                <ScalarProperty Name="IdResolucionJuez" ColumnName="IdResolucionJuez" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SERVICIO_SOCIAL">
+            <EntityTypeMapping TypeName="SICModel.SERVICIO_SOCIAL">
+              <MappingFragment StoreEntitySet="SERVICIO_SOCIAL">
+                <ScalarProperty Name="UsuarioRegistro" ColumnName="UsuarioRegistro" />
+                <ScalarProperty Name="DiagnosticoSocialTexto" ColumnName="DiagnosticoSocialTexto" />
+                <ScalarProperty Name="NivelSocioeconomico" ColumnName="NivelSocioeconomico" />
+                <ScalarProperty Name="ServicioSalud" ColumnName="ServicioSalud" />
+                <ScalarProperty Name="TenenciaVivienda" ColumnName="TenenciaVivienda" />
+                <ScalarProperty Name="EgresoMensual" ColumnName="EgresoMensual" />
+                <ScalarProperty Name="GastoOtro" ColumnName="GastoOtro" />
+                <ScalarProperty Name="GastoSalud" ColumnName="GastoSalud" />
+                <ScalarProperty Name="GastoGas" ColumnName="GastoGas" />
+                <ScalarProperty Name="GastoLuz" ColumnName="GastoLuz" />
+                <ScalarProperty Name="GastoAgua" ColumnName="GastoAgua" />
+                <ScalarProperty Name="GastoTransporte" ColumnName="GastoTransporte" />
+                <ScalarProperty Name="GastoEducacion" ColumnName="GastoEducacion" />
+                <ScalarProperty Name="GastoAlimentacion" ColumnName="GastoAlimentacion" />
+                <ScalarProperty Name="DependientesEconomicos" ColumnName="DependientesEconomicos" />
+                <ScalarProperty Name="IngresoMensual" ColumnName="IngresoMensual" />
+                <ScalarProperty Name="EstructuraFamiliarJson" ColumnName="EstructuraFamiliarJson" />
+                <ScalarProperty Name="Telefono" ColumnName="Telefono" />
+                <ScalarProperty Name="Escolaridad" ColumnName="Escolaridad" />
+                <ScalarProperty Name="Ocupacion" ColumnName="Ocupacion" />
+                <ScalarProperty Name="EstadoCivil" ColumnName="EstadoCivil" />
+                <ScalarProperty Name="Municipio" ColumnName="Municipio" />
+                <ScalarProperty Name="ColoniaFracc" ColumnName="ColoniaFracc" />
+                <ScalarProperty Name="Domicilio" ColumnName="Domicilio" />
+                <ScalarProperty Name="LugarNacimiento" ColumnName="LugarNacimiento" />
+                <ScalarProperty Name="Nacionalidad" ColumnName="Nacionalidad" />
+                <ScalarProperty Name="Edad" ColumnName="Edad" />
+                <ScalarProperty Name="FechaNacimiento" ColumnName="FechaNacimiento" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="FechaRegistro" ColumnName="FechaRegistro" />
+                <ScalarProperty Name="ExpedienteNo" ColumnName="ExpedienteNo" />
+                <ScalarProperty Name="IDDETENIDO" ColumnName="IDDETENIDO" />
+                <ScalarProperty Name="ID_SERVICIO_SOCIAL" ColumnName="ID_SERVICIO_SOCIAL" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SYS_ERROR_LOG">
+            <EntityTypeMapping TypeName="SICModel.SYS_ERROR_LOG">
+              <MappingFragment StoreEntitySet="SYS_ERROR_LOG">
+                <ScalarProperty Name="NotasRevision" ColumnName="NotasRevision" />
+                <ScalarProperty Name="Revisado" ColumnName="Revisado" />
+                <ScalarProperty Name="Severidad" ColumnName="Severidad" />
+                <ScalarProperty Name="FechaHora" ColumnName="FechaHora" />
+                <ScalarProperty Name="IpCliente" ColumnName="IpCliente" />
+                <ScalarProperty Name="Usuario" ColumnName="Usuario" />
+                <ScalarProperty Name="RequestJson" ColumnName="RequestJson" />
+                <ScalarProperty Name="StackTrace" ColumnName="StackTrace" />
+                <ScalarProperty Name="MensajeInterno" ColumnName="MensajeInterno" />
+                <ScalarProperty Name="Mensaje" ColumnName="Mensaje" />
+                <ScalarProperty Name="MetodoHttp" ColumnName="MetodoHttp" />
+                <ScalarProperty Name="Ruta" ColumnName="Ruta" />
+                <ScalarProperty Name="Modulo" ColumnName="Modulo" />
+                <ScalarProperty Name="Operacion" ColumnName="Operacion" />
+                <ScalarProperty Name="CorrelationId" ColumnName="CorrelationId" />
+                <ScalarProperty Name="IdError" ColumnName="IdError" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="SICModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="definition" ColumnName="definition" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="Usuario">
             <EntityTypeMapping TypeName="SICModel.Usuario">
               <MappingFragment StoreEntitySet="Usuario">
-                <ScalarProperty Name="NoEmpleado" ColumnName="NoEmpleado" />
                 <ScalarProperty Name="SSA" ColumnName="SSA" />
                 <ScalarProperty Name="Cedula" ColumnName="Cedula" />
                 <ScalarProperty Name="Estatus" ColumnName="Estatus" />
@@ -485,6 +2290,224 @@
                 <ScalarProperty Name="Contrasena" ColumnName="Contrasena" />
                 <ScalarProperty Name="Usuario1" ColumnName="Usuario" />
                 <ScalarProperty Name="idUsuario" ColumnName="idUsuario" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Usuario_Modulos">
+            <EntityTypeMapping TypeName="SICModel.Usuario_Modulos">
+              <MappingFragment StoreEntitySet="Usuario_Modulos">
+                <ScalarProperty Name="idModulo" ColumnName="idModulo" />
+                <ScalarProperty Name="idUsuario" ColumnName="idUsuario" />
+                <ScalarProperty Name="idUsuarioModulo" ColumnName="idUsuarioModulo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VEHICULO">
+            <EntityTypeMapping TypeName="SICModel.VEHICULO">
+              <MappingFragment StoreEntitySet="VEHICULO">
+                <ScalarProperty Name="Color" ColumnName="Color" />
+                <ScalarProperty Name="Placa" ColumnName="Placa" />
+                <ScalarProperty Name="CLASE" ColumnName="CLASE" />
+                <ScalarProperty Name="TIPO" ColumnName="TIPO" />
+                <ScalarProperty Name="SERIE" ColumnName="SERIE" />
+                <ScalarProperty Name="MODELO" ColumnName="MODELO" />
+                <ScalarProperty Name="SUBMARCA" ColumnName="SUBMARCA" />
+                <ScalarProperty Name="MARCA" ColumnName="MARCA" />
+                <ScalarProperty Name="IDDETENCION" ColumnName="IDDETENCION" />
+                <ScalarProperty Name="IDVEHICULO" ColumnName="IDVEHICULO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VISITA_DETENIDO">
+            <EntityTypeMapping TypeName="SICModel.VISITA_DETENIDO">
+              <MappingFragment StoreEntitySet="VISITA_DETENIDO">
+                <ScalarProperty Name="UsuarioRegistro" ColumnName="UsuarioRegistro" />
+                <ScalarProperty Name="FechaRegistro" ColumnName="FechaRegistro" />
+                <ScalarProperty Name="Observaciones" ColumnName="Observaciones" />
+                <ScalarProperty Name="HoraFin" ColumnName="HoraFin" />
+                <ScalarProperty Name="HoraInicio" ColumnName="HoraInicio" />
+                <ScalarProperty Name="FechaVisita" ColumnName="FechaVisita" />
+                <ScalarProperty Name="Parentesco" ColumnName="Parentesco" />
+                <ScalarProperty Name="NombreVisitante" ColumnName="NombreVisitante" />
+                <ScalarProperty Name="IdDetenido" ColumnName="IdDetenido" />
+                <ScalarProperty Name="IdVisita" ColumnName="IdVisita" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CAT_Calle">
+            <EntityTypeMapping TypeName="SICModel.CAT_Calle">
+              <MappingFragment StoreEntitySet="CAT_Calle">
+                <ScalarProperty Name="Longitud" ColumnName="Longitud" />
+                <ScalarProperty Name="Latitud" ColumnName="Latitud" />
+                <ScalarProperty Name="IdFracc" ColumnName="IdFracc" />
+                <ScalarProperty Name="Calle" ColumnName="Calle" />
+                <ScalarProperty Name="IdCalle" ColumnName="IdCalle" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CAT_CAUSA">
+            <EntityTypeMapping TypeName="SICModel.CAT_CAUSA">
+              <MappingFragment StoreEntitySet="CAT_CAUSA">
+                <ScalarProperty Name="CAUSA" ColumnName="CAUSA" />
+                <ScalarProperty Name="IDCAUSA" ColumnName="IDCAUSA" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CAT_CodigoPostal">
+            <EntityTypeMapping TypeName="SICModel.CAT_CodigoPostal">
+              <MappingFragment StoreEntitySet="CAT_CodigoPostal">
+                <ScalarProperty Name="IdFracc" ColumnName="IdFracc" />
+                <ScalarProperty Name="CodigoPostal" ColumnName="CodigoPostal" />
+                <ScalarProperty Name="IdAsignacion" ColumnName="IdAsignacion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CAT_CORPORACION">
+            <EntityTypeMapping TypeName="SICModel.CAT_CORPORACION">
+              <MappingFragment StoreEntitySet="CAT_CORPORACION">
+                <ScalarProperty Name="CORPORACION" ColumnName="CORPORACION" />
+                <ScalarProperty Name="IDCORPORACION" ColumnName="IDCORPORACION" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CAT_Fraccionamiento">
+            <EntityTypeMapping TypeName="SICModel.CAT_Fraccionamiento">
+              <MappingFragment StoreEntitySet="CAT_Fraccionamiento">
+                <ScalarProperty Name="Longitud" ColumnName="Longitud" />
+                <ScalarProperty Name="Latitud" ColumnName="Latitud" />
+                <ScalarProperty Name="Municipio" ColumnName="Municipio" />
+                <ScalarProperty Name="Colonia" ColumnName="Colonia" />
+                <ScalarProperty Name="IdFracc" ColumnName="IdFracc" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CAT_GRUPO">
+            <EntityTypeMapping TypeName="SICModel.CAT_GRUPO">
+              <MappingFragment StoreEntitySet="CAT_GRUPO">
+                <ScalarProperty Name="GRUPO" ColumnName="GRUPO" />
+                <ScalarProperty Name="IDGRUPO" ColumnName="IDGRUPO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CAT_Municipio">
+            <EntityTypeMapping TypeName="SICModel.CAT_Municipio">
+              <MappingFragment StoreEntitySet="CAT_Municipio">
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Muni" ColumnName="Muni" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CAT_OFICIAL">
+            <EntityTypeMapping TypeName="SICModel.CAT_OFICIAL">
+              <MappingFragment StoreEntitySet="CAT_OFICIAL">
+                <ScalarProperty Name="GRADO" ColumnName="GRADO" />
+                <ScalarProperty Name="NoeMPLEADO" ColumnName="NoeMPLEADO" />
+                <ScalarProperty Name="OFICIAL" ColumnName="OFICIAL" />
+                <ScalarProperty Name="IDOFICIAL" ColumnName="IDOFICIAL" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CAT_TURNO">
+            <EntityTypeMapping TypeName="SICModel.CAT_TURNO">
+              <MappingFragment StoreEntitySet="CAT_TURNO">
+                <ScalarProperty Name="TURNO" ColumnName="TURNO" />
+                <ScalarProperty Name="IDTURNO" ColumnName="IDTURNO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CAT_UNIDADES">
+            <EntityTypeMapping TypeName="SICModel.CAT_UNIDADES">
+              <MappingFragment StoreEntitySet="CAT_UNIDADES">
+                <ScalarProperty Name="UNIDADES" ColumnName="UNIDADES" />
+                <ScalarProperty Name="IDUNIDADES" ColumnName="IDUNIDADES" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FERIA_2023">
+            <EntityTypeMapping TypeName="SICModel.FERIA_2023">
+              <MappingFragment StoreEntitySet="FERIA_2023">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="OBSERVACION" ColumnName="OBSERVACION" />
+                <ScalarProperty Name="JUEZ_CALIFICA" ColumnName="JUEZ CALIFICA" />
+                <ScalarProperty Name="VEHICULOS" ColumnName="VEHICULOS" />
+                <ScalarProperty Name="CARTUCHOS" ColumnName="CARTUCHOS" />
+                <ScalarProperty Name="ARMAS" ColumnName="ARMAS" />
+                <ScalarProperty Name="GRAMOS" ColumnName="GRAMOS" />
+                <ScalarProperty Name="ENVOLTORIOS" ColumnName="ENVOLTORIOS" />
+                <ScalarProperty Name="ASEGURAMIENTOS" ColumnName="ASEGURAMIENTOS" />
+                <ScalarProperty Name="OCUPACION" ColumnName="OCUPACION" />
+                <ScalarProperty Name="ORIGINARIO" ColumnName="ORIGINARIO" />
+                <ScalarProperty Name="ESTADO" ColumnName="ESTADO" />
+                <ScalarProperty Name="COLONIA" ColumnName="COLONIA" />
+                <ScalarProperty Name="DOMICILIO" ColumnName="DOMICILIO" />
+                <ScalarProperty Name="GENERO" ColumnName="GENERO" />
+                <ScalarProperty Name="EDAD" ColumnName="EDAD" />
+                <ScalarProperty Name="ALIAS" ColumnName="ALIAS" />
+                <ScalarProperty Name="NOMBRE_COMPLETO" ColumnName="NOMBRE COMPLETO" />
+                <ScalarProperty Name="FUERO" ColumnName="FUERO" />
+                <ScalarProperty Name="MOTIVO" ColumnName="MOTIVO" />
+                <ScalarProperty Name="OFICIAL_APREHENSOR" ColumnName="OFICIAL APREHENSOR" />
+                <ScalarProperty Name="DEPENDENCIA" ColumnName="DEPENDENCIA" />
+                <ScalarProperty Name="CORDENADA" ColumnName="CORDENADA" />
+                <ScalarProperty Name="COLONIA_DETENCION" ColumnName="COLONIA DETENCION" />
+                <ScalarProperty Name="DOMICILIO_DETENCION" ColumnName="DOMICILIO DETENCION" />
+                <ScalarProperty Name="HORA" ColumnName="HORA" />
+                <ScalarProperty Name="DIA_DE_LA_SEMANA" ColumnName="DIA DE LA SEMANA" />
+                <ScalarProperty Name="MES" ColumnName="MES" />
+                <ScalarProperty Name="AÑO" ColumnName="AÑO" />
+                <ScalarProperty Name="FECHA" ColumnName="FECHA" />
+                <ScalarProperty Name="FOLIO" ColumnName="FOLIO" />
+                <ScalarProperty Name="Columna1" ColumnName="Columna1" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Feria2024">
+            <EntityTypeMapping TypeName="SICModel.Feria2024">
+              <MappingFragment StoreEntitySet="Feria2024">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="MUNICIPIO" ColumnName="MUNICIPIO" />
+                <ScalarProperty Name="OBSERVACION" ColumnName="OBSERVACION" />
+                <ScalarProperty Name="JUEZ_CALIFICA" ColumnName="JUEZ CALIFICA" />
+                <ScalarProperty Name="FALTA_DELITO" ColumnName="FALTA DELITO" />
+                <ScalarProperty Name="GIRO_ROB_COM" ColumnName="GIRO ROB COM" />
+                <ScalarProperty Name="PARENTEZCO_VIO_FAM" ColumnName="PARENTEZCO VIO FAM" />
+                <ScalarProperty Name="CONDICION" ColumnName="CONDICION" />
+                <ScalarProperty Name="CARTUCHOS" ColumnName="CARTUCHOS" />
+                <ScalarProperty Name="ARMAS" ColumnName="ARMAS" />
+                <ScalarProperty Name="GRAMOS" ColumnName="GRAMOS" />
+                <ScalarProperty Name="ENVOLTORIOS" ColumnName="ENVOLTORIOS" />
+                <ScalarProperty Name="ASEGURAMIENTOS_3" ColumnName="ASEGURAMIENTOS 3" />
+                <ScalarProperty Name="ASEGURAMIENTOS_2" ColumnName="ASEGURAMIENTOS 2" />
+                <ScalarProperty Name="ASEGURAMIENTOS" ColumnName="ASEGURAMIENTOS" />
+                <ScalarProperty Name="OCUPACION" ColumnName="OCUPACION" />
+                <ScalarProperty Name="Y2" ColumnName="Y2" />
+                <ScalarProperty Name="X2" ColumnName="X2" />
+                <ScalarProperty Name="COLONIA" ColumnName="COLONIA" />
+                <ScalarProperty Name="DOMICILIO" ColumnName="DOMICILIO" />
+                <ScalarProperty Name="GENERO" ColumnName="GENERO" />
+                <ScalarProperty Name="EDAD" ColumnName="EDAD" />
+                <ScalarProperty Name="ALIAS" ColumnName="ALIAS" />
+                <ScalarProperty Name="NOMBRE_COMPLETO" ColumnName="NOMBRE COMPLETO" />
+                <ScalarProperty Name="CATALOGO" ColumnName="CATALOGO" />
+                <ScalarProperty Name="CLAVE" ColumnName="CLAVE" />
+                <ScalarProperty Name="FUERO" ColumnName="FUERO" />
+                <ScalarProperty Name="MOTIVO" ColumnName="MOTIVO" />
+                <ScalarProperty Name="OFICIAL_APREHENSOR" ColumnName="OFICIAL APREHENSOR" />
+                <ScalarProperty Name="GRUPO_ESPECIAL" ColumnName="GRUPO ESPECIAL" />
+                <ScalarProperty Name="DESTACAMENTO" ColumnName="DESTACAMENTO" />
+                <ScalarProperty Name="SECTOR" ColumnName="SECTOR" />
+                <ScalarProperty Name="Y" ColumnName="Y" />
+                <ScalarProperty Name="X" ColumnName="X" />
+                <ScalarProperty Name="CORDENADA" ColumnName="CORDENADA" />
+                <ScalarProperty Name="COLONIA_DETENCION" ColumnName="COLONIA DETENCION" />
+                <ScalarProperty Name="DOMICILIO_DETENCION" ColumnName="DOMICILIO DETENCION" />
+                <ScalarProperty Name="TURNO" ColumnName="TURNO" />
+                <ScalarProperty Name="HORA" ColumnName="HORA" />
+                <ScalarProperty Name="DIA_DE_LA_SEMANA" ColumnName="DIA DE LA SEMANA" />
+                <ScalarProperty Name="MES" ColumnName="MES" />
+                <ScalarProperty Name="ANO" ColumnName="ANO" />
+                <ScalarProperty Name="FECHA" ColumnName="FECHA" />
+                <ScalarProperty Name="FOLIO" ColumnName="FOLIO" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

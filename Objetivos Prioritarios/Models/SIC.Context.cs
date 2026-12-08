@@ -25,9 +25,42 @@ namespace Objetivos_Prioritarios.Models
             throw new UnintentionalCodeFirstException();
         }
     
-        public virtual DbSet<Detencion> Detencion { get; set; }
-        public virtual DbSet<Detenido> Detenido { get; set; }
+        public virtual DbSet<APRESOR> APRESOR { get; set; }
+        public virtual DbSet<BIEN_MOSTRENCO> BIEN_MOSTRENCO { get; set; }
+        public virtual DbSet<Biometricos_Activos> Biometricos_Activos { get; set; }
+        public virtual DbSet<Cat_Faltas> Cat_Faltas { get; set; }
+        public virtual DbSet<COINCIDENCIA> COINCIDENCIA { get; set; }
+        public virtual DbSet<DETENCION> DETENCION { get; set; }
+        public virtual DbSet<DETENIDO> DETENIDO { get; set; }
+        public virtual DbSet<DICTAMEN_MEDICO> DICTAMEN_MEDICO { get; set; }
+        public virtual DbSet<EXPEDIENTE> EXPEDIENTE { get; set; }
+        public virtual DbSet<FOTO> FOTO { get; set; }
+        public virtual DbSet<FOTO_BIEN> FOTO_BIEN { get; set; }
+        public virtual DbSet<Huella> Huella { get; set; }
+        public virtual DbSet<MEDICO> MEDICO { get; set; }
+        public virtual DbSet<MINISTERIO_PUBLICO> MINISTERIO_PUBLICO { get; set; }
         public virtual DbSet<Modulos> Modulos { get; set; }
+        public virtual DbSet<OFICIAL_DETENIDO> OFICIAL_DETENIDO { get; set; }
+        public virtual DbSet<PUSH_SUBSCRIPTION> PUSH_SUBSCRIPTION { get; set; }
+        public virtual DbSet<RESOLUCION_JUEZ> RESOLUCION_JUEZ { get; set; }
+        public virtual DbSet<SERVICIO_SOCIAL> SERVICIO_SOCIAL { get; set; }
+        public virtual DbSet<SYS_ERROR_LOG> SYS_ERROR_LOG { get; set; }
+        public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<Usuario> Usuario { get; set; }
+        public virtual DbSet<Usuario_Modulos> Usuario_Modulos { get; set; }
+        public virtual DbSet<VEHICULO> VEHICULO { get; set; }
+        public virtual DbSet<VISITA_DETENIDO> VISITA_DETENIDO { get; set; }
+        public virtual DbSet<CAT_Calle> CAT_Calle { get; set; }
+        public virtual DbSet<CAT_CAUSA> CAT_CAUSA { get; set; }
+        public virtual DbSet<CAT_CodigoPostal> CAT_CodigoPostal { get; set; }
+        public virtual DbSet<CAT_CORPORACION> CAT_CORPORACION { get; set; }
+        public virtual DbSet<CAT_Fraccionamiento> CAT_Fraccionamiento { get; set; }
+        public virtual DbSet<CAT_GRUPO> CAT_GRUPO { get; set; }
+        public virtual DbSet<CAT_Municipio> CAT_Municipio { get; set; }
+        public virtual DbSet<CAT_OFICIAL> CAT_OFICIAL { get; set; }
+        public virtual DbSet<CAT_TURNO> CAT_TURNO { get; set; }
+        public virtual DbSet<CAT_UNIDADES> CAT_UNIDADES { get; set; }
+        public virtual DbSet<FERIA_2023> FERIA_2023 { get; set; }
+        public virtual DbSet<Feria2024> Feria2024 { get; set; }
     }
 }

@@ -12,12 +12,14 @@ namespace Objetivos_Prioritarios.Models
     using System;
     using System.Collections.Generic;
     
-    public partial class Detencion
+    public partial class DETENCION
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public Detencion()
+        public DETENCION()
         {
-            this.Detenido = new HashSet<Detenido>();
+            this.BIEN_MOSTRENCO = new HashSet<BIEN_MOSTRENCO>();
+            this.RESOLUCION_JUEZ = new HashSet<RESOLUCION_JUEZ>();
+            this.RESOLUCION_JUEZ1 = new HashSet<RESOLUCION_JUEZ>();
         }
     
         public int IDDETENCION { get; set; }
@@ -38,17 +40,25 @@ namespace Objetivos_Prioritarios.Models
         public Nullable<bool> VECHICULO { get; set; }
         public Nullable<int> NUMEXT { get; set; }
         public string NUMINT { get; set; }
+        public Nullable<decimal> Gramos { get; set; }
         public string Mes { get; set; }
         public string Dia { get; set; }
+        public Nullable<bool> Feria { get; set; }
         public string Latitud { get; set; }
         public string Longitud { get; set; }
+        public string Aseguramientos { get; set; }
+        public string Envoltorios { get; set; }
+        public string Armas { get; set; }
+        public string Cartuchos { get; set; }
         public string FueroDescripcion { get; set; }
-        public Nullable<int> idUsuarioCrea { get; set; }
-        public Nullable<int> idUsuarioTraslada { get; set; }
+        public string Cargadores { get; set; }
+        public string OficialTraslada { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Detenido> Detenido { get; set; }
-        public virtual Usuario Usuario { get; set; }
-        public virtual Usuario Usuario1 { get; set; }
+        public virtual ICollection<BIEN_MOSTRENCO> BIEN_MOSTRENCO { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<RESOLUCION_JUEZ> RESOLUCION_JUEZ { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<RESOLUCION_JUEZ> RESOLUCION_JUEZ1 { get; set; }
     }
 }

@@ -323,6 +323,9 @@
     <Compile Include="Models\Alias.cs">
       <DependentUpon>Filiacion.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\APRESOR.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\A_Alba_alertas_alba.cs">
       <DependentUpon>FiscaliaWeb.tt</DependentUpon>
     </Compile>
@@ -330,6 +333,12 @@
       <DependentUpon>FiscaliaWeb.tt</DependentUpon>
     </Compile>
     <Compile Include="Helpers\UserCredentials.cs" />
+    <Compile Include="Models\BIEN_MOSTRENCO.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Biometricos_Activos.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\Calles.cs">
       <DependentUpon>Catalogos.tt</DependentUpon>
     </Compile>
@@ -354,8 +363,20 @@
     <Compile Include="Models\catalogo_estado_proceso.cs">
       <DependentUpon>Mandamientos.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\CAT_Calle.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CAT_CAUSA.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CAT_CodigoPostal.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\cat_Contactos_Municipios.cs">
       <DependentUpon>FiliacionMunicipal.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CAT_CORPORACION.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\cat_EstatusAlerta.cs">
       <DependentUpon>FiliacionMunicipal.tt</DependentUpon>
@@ -369,14 +390,29 @@
     <Compile Include="Models\cat_EstatusProceso.cs">
       <DependentUpon>ObjetivosPrioritarios.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\Cat_Faltas.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CAT_Fraccionamiento.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\cat_FuenteBusqueda.cs">
       <DependentUpon>Objetivos_Perfiles.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CAT_GRUPO.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\cat_ModuloSistema.cs">
       <DependentUpon>Objetivos_Perfiles.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\CAT_Municipio.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\cat_Nivel_Organizacion.cs">
       <DependentUpon>ObjetivosPrioritarios.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CAT_OFICIAL.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\cat_Perfil.cs">
       <DependentUpon>Objetivos_Perfiles.tt</DependentUpon>
@@ -405,8 +441,17 @@
     <Compile Include="Models\cat_TipoSena.cs">
       <DependentUpon>FiliacionMunicipal.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\CAT_TURNO.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CAT_UNIDADES.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\cat_ZonaCuerpo.cs">
       <DependentUpon>FiliacionMunicipal.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\COINCIDENCIA.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Colonia.cs">
       <DependentUpon>Catalogos.tt</DependentUpon>
@@ -420,10 +465,13 @@
     <Compile Include="Models\Del_x_in.cs">
       <DependentUpon>Filiacion.tt</DependentUpon>
     </Compile>
-    <Compile Include="Models\Detencion.cs">
+    <Compile Include="Models\DETENCION.cs">
       <DependentUpon>SIC.tt</DependentUpon>
     </Compile>
-    <Compile Include="Models\Detenido.cs">
+    <Compile Include="Models\DETENIDO.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DICTAMEN_MEDICO.cs">
       <DependentUpon>SIC.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Domicilios.cs">
@@ -434,6 +482,9 @@
     </Compile>
     <Compile Include="Models\Estado.cs">
       <DependentUpon>Catalogos.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\EXPEDIENTE.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Extends\AdministracionUsuarioViewModel.cs" />
     <Compile Include="Models\Extends\AdministracionAccesosListadoViewModel.cs" />
@@ -457,6 +508,12 @@
     <Compile Include="Models\Extends\tb_Victimas.cs" />
     <Compile Include="Models\Extends\tb_Usuarios.cs" />
     <Compile Include="Models\Extends\UsuarioInstitucionalDto.cs" />
+    <Compile Include="Models\Feria2024.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\FERIA_2023.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\Filiacion.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -517,6 +574,12 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>FiscaliaWeb.edmx</DependentUpon>
     </Compile>
+    <Compile Include="Models\FOTO.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\FOTO_BIEN.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\getInfoObjetivoListById_Result.cs">
       <DependentUpon>ObjetivosPrioritarios.tt</DependentUpon>
     </Compile>
@@ -544,6 +607,9 @@
     <Compile Include="Models\getNamePhotoList_Result.cs">
       <DependentUpon>ObjetivosPrioritarios.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\Huella.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\Ingresos.cs">
       <DependentUpon>Filiacion.tt</DependentUpon>
     </Compile>
@@ -565,8 +631,14 @@
     <Compile Include="Models\mandamiento_judicial.cs">
       <DependentUpon>Mandamientos.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\MEDICO.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\Ministerios.cs">
       <DependentUpon>Accesos.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MINISTERIO_PUBLICO.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\ModelObjetivoQA.Context.cs">
       <AutoGen>True</AutoGen>
@@ -625,8 +697,20 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Objetivos_Perfiles.edmx</DependentUpon>
     </Compile>
+    <Compile Include="Models\OFICIAL_DETENIDO.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\Persona.cs">
       <DependentUpon>Filiacion.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PUSH_SUBSCRIPTION.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\RESOLUCION_JUEZ.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SERVICIO_SOCIAL.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\SIC.Context.cs">
       <AutoGen>True</AutoGen>
@@ -684,6 +768,12 @@
     </Compile>
     <Compile Include="Models\SP_SIC_ObtenerPersonas_Result.cs">
       <DependentUpon>FiliacionMunicipal.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\sysdiagrams.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SYS_ERROR_LOG.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\tb_AlbumFichaObjetivo.cs">
       <DependentUpon>ObjetivosPrioritarios.tt</DependentUpon>
@@ -834,6 +924,15 @@
     </Compile>
     <Compile Include="Models\Usuarios.cs">
       <DependentUpon>Accesos.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Usuario_Modulos.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\VEHICULO.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\VISITA_DETENIDO.cs">
+      <DependentUpon>SIC.tt</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Utils\BasicOperationResponse.cs" />

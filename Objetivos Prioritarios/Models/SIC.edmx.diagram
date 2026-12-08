@@ -4,15 +4,55 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="a2de8ffb9b4f45c39fb32c392d506612" Name="Diagram1">
-        <EntityTypeShape EntityType="SICModel.Detencion" Width="1.5" PointX="3" PointY="3" />
-        <EntityTypeShape EntityType="SICModel.Detenido" Width="1.5" PointX="5.25" PointY="1.25" />
-        <EntityTypeShape EntityType="SICModel.Modulos" Width="1.5" PointX="0.75" PointY="0.75" />
-        <AssociationConnector Association="SICModel.FK_DETENIDO_DETENCION" />
-        <EntityTypeShape EntityType="SICModel.Usuario" Width="1.5" PointX="0.75" PointY="3.625" />
-        <AssociationConnector Association="SICModel.FK_DETENCION_UsuarioCrea" />
-        <AssociationConnector Association="SICModel.FK_DETENCION_UsuarioTraslada" />
-        <AssociationConnector Association="SICModel.FK_DETENIDO_Usuario" />
+      <Diagram DiagramId="a2de8ffb9b4f45c39fb32c392d506612" Name="Diagram1" ZoomLevel="59">
+        <EntityTypeShape EntityType="SICModel.APRESOR" Width="1.5" PointX="3.75" PointY="31.375" />
+        <EntityTypeShape EntityType="SICModel.BIEN_MOSTRENCO" Width="1.5" PointX="6" PointY="7.375" />
+        <EntityTypeShape EntityType="SICModel.Biometricos_Activos" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="SICModel.Cat_Faltas" Width="1.5" PointX="0.75" PointY="3.75" />
+        <EntityTypeShape EntityType="SICModel.COINCIDENCIA" Width="1.5" PointX="0.75" PointY="6.75" />
+        <EntityTypeShape EntityType="SICModel.DETENCION" Width="1.5" PointX="3.75" PointY="2.375" />
+        <EntityTypeShape EntityType="SICModel.DETENIDO" Width="1.5" PointX="0.75" PointY="9.5" />
+        <EntityTypeShape EntityType="SICModel.DICTAMEN_MEDICO" Width="1.5" PointX="8.75" PointY="0.75" />
+        <EntityTypeShape EntityType="SICModel.EXPEDIENTE" Width="1.5" PointX="6" PointY="11.75" />
+        <EntityTypeShape EntityType="SICModel.FOTO" Width="1.5" PointX="10.75" PointY="0.75" />
+        <EntityTypeShape EntityType="SICModel.FOTO_BIEN" Width="1.5" PointX="8.25" PointY="7.875" />
+        <EntityTypeShape EntityType="SICModel.Huella" Width="1.5" PointX="10.75" PointY="3.75" />
+        <EntityTypeShape EntityType="SICModel.MEDICO" Width="1.5" PointX="3.75" PointY="20.125" />
+        <EntityTypeShape EntityType="SICModel.MINISTERIO_PUBLICO" Width="1.5" PointX="10.75" PointY="6.75" />
+        <EntityTypeShape EntityType="SICModel.Modulos" Width="1.5" PointX="8.75" PointY="11.75" />
+        <EntityTypeShape EntityType="SICModel.OFICIAL_DETENIDO" Width="1.5" PointX="6" PointY="15.875" />
+        <EntityTypeShape EntityType="SICModel.PUSH_SUBSCRIPTION" Width="1.5" PointX="10.75" PointY="11.75" />
+        <EntityTypeShape EntityType="SICModel.RESOLUCION_JUEZ" Width="1.5" PointX="6" PointY="2.125" />
+        <EntityTypeShape EntityType="SICModel.SERVICIO_SOCIAL" Width="1.5" PointX="3" PointY="10.875" />
+        <EntityTypeShape EntityType="SICModel.SYS_ERROR_LOG" Width="1.5" PointX="12.75" PointY="0.75" />
+        <EntityTypeShape EntityType="SICModel.sysdiagrams" Width="1.5" PointX="12.75" PointY="5.75" />
+        <EntityTypeShape EntityType="SICModel.Usuario" Width="1.5" PointX="12.75" PointY="8.75" />
+        <EntityTypeShape EntityType="SICModel.Usuario_Modulos" Width="1.5" PointX="12.75" PointY="13.75" />
+        <EntityTypeShape EntityType="SICModel.VEHICULO" Width="1.5" PointX="14.75" PointY="0.75" />
+        <EntityTypeShape EntityType="SICModel.VISITA_DETENIDO" Width="1.5" PointX="3" PointY="26.625" />
+        <EntityTypeShape EntityType="SICModel.CAT_Calle" Width="1.5" PointX="14.75" PointY="4.75" />
+        <EntityTypeShape EntityType="SICModel.CAT_CAUSA" Width="1.5" PointX="14.75" PointY="7.75" />
+        <EntityTypeShape EntityType="SICModel.CAT_CodigoPostal" Width="1.5" PointX="8.75" PointY="14.75" />
+        <EntityTypeShape EntityType="SICModel.CAT_CORPORACION" Width="1.5" PointX="14.75" PointY="10.75" />
+        <EntityTypeShape EntityType="SICModel.CAT_Fraccionamiento" Width="1.5" PointX="14.75" PointY="13.75" />
+        <EntityTypeShape EntityType="SICModel.CAT_GRUPO" Width="1.5" PointX="16.75" PointY="0.75" />
+        <EntityTypeShape EntityType="SICModel.CAT_Municipio" Width="1.5" PointX="16.75" PointY="3.75" />
+        <EntityTypeShape EntityType="SICModel.CAT_OFICIAL" Width="1.5" PointX="16.75" PointY="6.75" />
+        <EntityTypeShape EntityType="SICModel.CAT_TURNO" Width="1.5" PointX="16.75" PointY="9.75" />
+        <EntityTypeShape EntityType="SICModel.CAT_UNIDADES" Width="1.5" PointX="10.75" PointY="16.75" />
+        <EntityTypeShape EntityType="SICModel.FERIA_2023" Width="1.5" PointX="16.75" PointY="12.75" />
+        <EntityTypeShape EntityType="SICModel.Feria2024" Width="1.5" PointX="12.75" PointY="16.75" />
+        <AssociationConnector Association="SICModel.FK__OFICIAL_D__IDAPR__29221CFB" />
+        <AssociationConnector Association="SICModel.FK__BIEN_MOST__IDDET__339FAB6E" />
+        <AssociationConnector Association="SICModel.FK__BIEN_MOST__IDDET__3493CFA7" />
+        <AssociationConnector Association="SICModel.FK_FOTO_BIEN_BIEN" />
+        <AssociationConnector Association="SICModel.FK__RESOLUCIO__IdDet__51300E55" />
+        <AssociationConnector Association="SICModel.FK__RESOLUCIO__IdDet__5CA1C101" />
+        <AssociationConnector Association="SICModel.FK__EXPEDIENT__IDDET__25518C17" />
+        <AssociationConnector Association="SICModel.FK__OFICIAL_D__IDDET__2A164134" />
+        <AssociationConnector Association="SICModel.FK__SERVICIO___IDDET__30C33EC3" />
+        <AssociationConnector Association="SICModel.FK__VISITA_DE__IdDet__55F4C372" />
+        <AssociationConnector Association="SICModel.FK__EXPEDIENT__IDMED__2645B050" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

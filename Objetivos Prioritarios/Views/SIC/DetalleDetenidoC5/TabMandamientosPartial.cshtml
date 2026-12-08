@@ -104,15 +104,16 @@
                                 }
                                 else if (estatusAlertaMandamiento == 2)
                                 {
-                                    <button type="button"
-                                            class="sic-btn-resguardo-disponible js-confirmar-resguardo-fgea"
-                                            data-id-detenido="@idDetenidoC5"
-                                            data-id-origen="@idOrigenMandamiento"
-                                            data-id-fuente="@idFuenteAlertaMandamiento"
-                                            data-id-tipo-alerta="@idTipoAlertaMandamiento">
-                                        <i class="fa fa-shield"></i>
-                                        Confirmar Resguardo FGEA
-                                    </button>
+                            <button type="button"
+                                    class="sic-btn-resguardo-disponible js-confirmar-resguardo-fgea"
+                                    data-id-detenido="@idDetenidoC5"
+                                    data-id-origen="@idOrigenMandamiento"
+                                    data-id-fuente="@idFuenteAlertaMandamiento"
+                                    data-id-tipo-alerta="@idTipoAlertaMandamiento">
+                                <i class="fa fa-shield"></i>
+                                @*Confirmar Resguardo FGEA*@
+                                Resguardo Coordinado
+                            </button>
 
                                     <button type="button"
                                             class="sic-btn-reactivar-alerta"
@@ -127,12 +128,13 @@
                                 }
                                 else if (estatusAlertaMandamiento == 3)
                                 {
-                                    <button type="button"
-                                            class="sic-btn-resguardo-confirmado"
-                                            disabled>
-                                        <i class="fa fa-university"></i>
-                                        DETENIDO EN RESGUARDO FGEA
-                                    </button>
+                            <button type="button"
+                                    class="sic-btn-resguardo-confirmado"
+                                    disabled>
+                                <i class="fa fa-university"></i>
+                                @*DETENIDO EN RESGUARDO FGEA*@
+                                SE COORDINO RESGUARDO
+                            </button>
 
                                     <button type="button"
                                             class="sic-btn-cancelar-resguardo js-cancelar-resguardo-fgea"

@@ -2067,14 +2067,15 @@
                     </a>
 
 
+                    @*@if (usuarioSesion.nvarchar_no_interno.ToUpper()!="ESALAS" && usuarioSesion.nvarchar_no_interno.ToUpper() != "APADILLAA")
+                    {*@
                     <ul id="menuSic"
                         class="nav-content collapse @(isModuloSic ? "show" : "")"
                         data-bs-parent="#sidebar-nav">
 
-
                         <li >
 
-                            <a class="@(isConsultaSic ? "active" : "")@(usuarioSesion.nvarchar_no_interno.ToUpper()=="ESALAS"?" ":"")"
+                            <a class="@(isConsultaSic ? "active" : "")@(usuarioSesion.nvarchar_no_interno.ToUpper() == "ESALAS" ? " disabled" : "")"
                                href="@Url.Action("Index", "SIC")">
 
                                 <i class="fa fa-id-card-o"></i>
@@ -2108,6 +2109,7 @@
                         </li>
 
                     </ul>
+                    @* } *@
 
                 </li>
             }

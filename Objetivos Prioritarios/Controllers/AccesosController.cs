@@ -3,6 +3,7 @@ using Objetivos_Prioritarios.Models.Extends;
 using Objetivos_Prioritarios.Utils;
 using System;
 using System.Collections.Generic;
+using System.Web;
 using System.Web.Mvc;
 
 namespace Objetivos_Prioritarios.Controllers
@@ -11,7 +12,144 @@ namespace Objetivos_Prioritarios.Controllers
     {
         public ActionResult Index()
         {
+            if (!PuedeAdministrarAccesos())
+            {
+                return new HttpStatusCodeResult(403);
+            }
+
             return View();
+        }
+
+        [HttpGet]
+        public JsonResult ListarUsuarios()
+        {
+            if (!PuedeAdministrarAccesos())
+            {
+                Response.StatusCode = 403;
+                return Json(new { success = false, message = "No tiene permiso para administrar accesos." }, JsonRequestBehavior.AllowGet);
+            }
+
+            return Json(
+                new
+                {
+                    success = true,
+                    usuarios = AccesoService.ObtenerUsuariosRegistrados()
+                },
+                JsonRequestBehavior.AllowGet
+            );
+        }
+
+        [HttpGet]
+        public JsonResult ListarBitacora(string usuario = "", int limite = 200)
+        {
+            if (!PuedeAdministrarAccesos())
+            {
+                Response.StatusCode = 403;
+                return Json(new { success = false, message = "No tiene permiso para consultar la bitácora." }, JsonRequestBehavior.AllowGet);
+            }
+
+            return Json(
+                new
+                {
+                    success = true,
+                    registros = BitacoraBusquedaService.ObtenerBitacora(usuario, limite)
+                },
+                JsonRequestBehavior.AllowGet
+            );
+        }
+
+        [HttpGet]
+        public JsonResult DetalleBitacora(long idBitacoraBusqueda)
+        {
+            if (!PuedeAdministrarAccesos())
+            {
+                Response.StatusCode = 403;
+                return Json(new { success = false, message = "No tiene permiso para consultar la bitácora." }, JsonRequestBehavior.AllowGet);
+            }
+
+            BitacoraBusquedaDetalleViewModel detalle =
+                BitacoraBusquedaService.ObtenerDetalle(
+                    idBitacoraBusqueda
+                );
+
+            if (detalle == null)
+            {
+                return Json(
+                    new
+                    {
+                        success = false,
+                        message = "No se encontró la búsqueda solicitada."
+                    },
+                    JsonRequestBehavior.AllowGet
+                );
+            }
+
+            return Json(
+                new
+                {
+                    success = true,
+                    detalle
+                },
+                JsonRequestBehavior.AllowGet
+            );
+        }
+
+        [HttpGet]
+        public JsonResult ProbarServidorArchivos()
+        {
+            if (!PuedeAdministrarAccesos())
+            {
+                Response.StatusCode = 403;
+                return Json(
+                    new
+                    {
+                        success = false,
+                        message = "No tiene permiso para probar el servidor de archivos."
+                    },
+                    JsonRequestBehavior.AllowGet
+                );
+            }
+
+            BasicOperationResponse resultado =
+                BitacoraBusquedaService.ProbarServidorArchivos();
+
+            return Json(
+                new
+                {
+                    success = resultado.IsSuccess,
+                    message = resultado.Message
+                },
+                JsonRequestBehavior.AllowGet
+            );
+        }
+
+
+        [HttpGet]
+        public ActionResult ArchivoBitacora(long idBitacoraArchivo)
+        {
+            if (!PuedeAdministrarAccesos())
+            {
+                return new HttpStatusCodeResult(403);
+            }
+
+            BitacoraArchivoContenidoViewModel archivo =
+                BitacoraBusquedaService.ObtenerArchivoContenido(
+                    idBitacoraArchivo
+                );
+
+            if (
+                archivo == null ||
+                archivo.Contenido == null ||
+                archivo.Contenido.Length == 0
+            )
+            {
+                return HttpNotFound();
+            }
+
+            return File(
+                archivo.Contenido,
+                archivo.ContentType
+            );
         }
 
         [HttpGet]
@@ -168,5 +306,14 @@ namespace Objetivos_Prioritarios.Controllers
                 }
             );
         }
+
+        private bool PuedeAdministrarAccesos()
+        {
+            return
+                EsAdministrador() ||
+                TieneModulo("ADMIN_ACCESOS");
+        }
+
+
     }
 }

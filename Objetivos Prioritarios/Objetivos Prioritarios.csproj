@@ -284,6 +284,7 @@
     <Compile Include="ControllersServices\FichaObjetivoService.cs" />
     <Compile Include="ControllersServices\ObjetivoService.cs" />
     <Compile Include="ControllersServices\CoincidenciasBiometricasService.cs" />
+    <Compile Include="ControllersServices\BitacoraBusquedaService.cs" />
     <Compile Include="ControllersServices\ReporteService.cs" />
     <Compile Include="Controllers\ABaseController.cs" />
     <Compile Include="Controllers\AccesosController.cs" />
@@ -435,6 +436,7 @@
       <DependentUpon>Catalogos.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Extends\AdministracionUsuarioViewModel.cs" />
+    <Compile Include="Models\Extends\AdministracionAccesosListadoViewModel.cs" />
     <Compile Include="Models\Extends\ApiBusquedaBiometricaResponse.cs" />
     <Compile Include="Models\Extends\ApiErrorBiometrico.cs" />
     <Compile Include="Models\Extends\BusquedaCoincidenciasViewModel.cs" />

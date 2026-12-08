@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Objetivos_Prioritarios.Models.Extends
 {
@@ -182,6 +183,31 @@ namespace Objetivos_Prioritarios.Models.Extends
             get;
             set;
         } = new List<MandamientoJudicialViewModel>();
+
+        public int TotalMandamientosActivos
+        {
+            get
+            {
+                return MandamientosJudiciales == null
+                    ? 0
+                    : MandamientosJudiciales.Count(x =>
+                        !string.IsNullOrWhiteSpace(x.EstadoProceso) &&
+                        string.Equals(
+                            x.EstadoProceso.Trim(),
+                            "VIGENTE",
+                            StringComparison.OrdinalIgnoreCase
+                        )
+                    );
+            }
+        }
+
+        public bool TieneMandamientoJudicialActivo
+        {
+            get
+            {
+                return TotalMandamientosActivos > 0;
+            }
+        }
 
 
         /*
